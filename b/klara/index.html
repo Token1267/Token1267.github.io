@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Klara Sabyrzhan, Шымкент</title>
+<meta name="description" content="Концепт сайта для Klara Sabyrzhan. Сделан без заказа, цены примерные.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF1EE;--ink:#2B1A1D;--accent:#B23A5B;--on:#FFFFFF;--plate:#F1C9C9;--soft:#FFFFFF;--acctext:#B23A5B;--display:'Cormorant Garamond', Georgia, serif;--ds:1.12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.note{background:var(--ink);color:var(--bg);font-size:13px;padding:7px 0;text-align:center}
+.note a{color:var(--plate)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{font-family:var(--display);font-weight:700;font-size:calc(24px*var(--ds));text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:22px;font-size:15px}nav a{text-decoration:none;opacity:.8}nav a:hover{opacity:1}
+.lang{font-size:14px;border:1.5px solid var(--ink);border-radius:20px;padding:4px 12px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 22px;font:600 16px Onest,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn-acc{background:var(--accent);color:var(--on)}.btn-ink{background:var(--ink);color:var(--bg)}.btn-line{border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:30px 0 70px}
+.kick{font-size:15px;font-weight:600;color:var(--acctext);margin:0 0 14px}
+h1{font-family:var(--display);font-weight:700;font-size:calc(clamp(38px,5.6vw,68px)*var(--ds));line-height:1.02;letter-spacing:-.02em;margin:0 0 20px}
+.lead{font-size:18px;max-width:34em;margin:0 0 28px;opacity:.85}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.facts{display:flex;flex-wrap:wrap;gap:28px}.facts b{display:block;font-family:var(--display);font-size:calc(30px*var(--ds));line-height:1}
+.facts span{font-size:14px;opacity:.7}
+.art{position:relative;background:var(--plate);border-radius:36px;aspect-ratio:1/1.05;display:grid;place-items:center;padding:8%}
+.art svg{width:100%;height:auto;overflow:visible}
+.stamp{position:absolute;right:-14px;bottom:28px;background:var(--soft);border:2px solid var(--ink);border-radius:18px;padding:10px 16px;font-size:14px;transform:rotate(-4deg);box-shadow:6px 6px 0 var(--ink)}
+.stamp b{font-family:var(--display);font-size:calc(28px*var(--ds));display:block;line-height:1}
+section{padding:70px 0}h2{font-family:var(--display);font-size:calc(clamp(30px,3.6vw,44px)*var(--ds));line-height:1.08;letter-spacing:-.015em;margin:0 0 32px}
+.svc{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.svc div{border-top:2px solid var(--ink);padding:18px 0 26px}.svc h3{font-size:20px;margin:0 0 6px}.svc p{margin:0;opacity:.8}
+.band{background:var(--ink);color:var(--bg)}.band h2{color:var(--bg)}
+.price{max-width:760px}.price div{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.price div span:first-child{flex:1}.price i{flex:1;border-bottom:1.5px dotted color-mix(in srgb,var(--bg) 45%,transparent);transform:translateY(-5px)}
+.price b{font-family:var(--display);font-size:calc(22px*var(--ds));white-space:nowrap;color:var(--plate)}
+.small{font-size:14px;opacity:.7;margin-top:16px}
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.book ol{margin:0;padding:0;list-style:none;counter-reset:s}.book li{counter-increment:s;display:flex;gap:16px;margin-bottom:20px;font-size:18px}
+.book li:before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:700}
+form{background:var(--soft);border:2px solid var(--ink);border-radius:24px;padding:26px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select{font:16px Onest,sans-serif;padding:13px 14px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.ok{display:none;background:var(--plate);border-radius:14px;padding:14px;font-size:15px}.ok.show{display:block}
+.rev{display:flex;flex-wrap:wrap;gap:36px;align-items:center}.big{font-family:var(--display);font-size:calc(110px*var(--ds));line-height:.9}
+.rev p{max-width:30em;margin:0 0 18px}
+details{border-top:2px solid var(--ink);padding:18px 0}details summary{font-weight:600;font-size:19px;cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}details summary:after{content:"+";float:right;font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}details p{margin:10px 0 0;opacity:.85}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.ct h3{font-size:14px;margin:0 0 6px;opacity:.7}.ct p{margin:0;font-size:19px}
+.ctb{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+footer{padding:36px 0 60px;font-size:14px;opacity:.75;border-top:2px solid var(--ink)}
+.spin{animation:spin 14s linear infinite}.spin.slow{animation-duration:40s}.swing{animation:swing 5s ease-in-out infinite}
+.twinkle{animation:tw 2.6s ease-in-out infinite;transform-origin:160px 130px}.drop{animation:drop 3s ease-in infinite}.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes swing{50%{transform:rotate(8deg)}}
+@keyframes tw{50%{transform:scale(.6);opacity:.5}}@keyframes drop{0%{transform:translateY(-20px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(160px);opacity:0}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.spin,.swing,.twinkle,.drop,.bob{animation:none}}
+@media (max-width:820px){nav{display:none}.hero,.book{grid-template-columns:1fr}.art{max-width:420px;width:100%;margin:0 auto}
+.svc{grid-template-columns:1fr}.ct{grid-template-columns:1fr}section{padding:52px 0}.stamp{right:8px}}
+</style>
+</head>
+<body>
+<div class="note"><div class="wrap">Концепт сайта для Klara Sabyrzhan. Сделан без заказа, цены примерные.</div></div>
+<div class="wrap">
+<header><a class="logo" href="#top">Klara Sabyrzhan</a>
+<nav><a href="#svc">Услуги</a><a href="#price">Цены</a><a href="#book">Запись</a><a href="#ct">Контакты</a></nav>
+<a class="lang" href="kk/">Қаз</a></header>
+<div class="hero" id="top"><div>
+<p class="kick">Салон красоты, Шымкент</p>
+<h1>Запишитесь к своему мастеру за минуту, без звонков.</h1>
+<p class="lead">Салон красоты по адресу проспект Кунаева, 79 в Шымкенте. В 2ГИС средняя оценка 4,9, 2 281 отзыв.</p>
+<div class="cta"><a class="btn btn-acc" href="#book">Записаться</a><a class="btn btn-line" href="#price">Цены</a></div>
+<div class="facts"><div><b>4,9</b><span>в 2ГИС</span></div><div><b>2 281</b><span>отзыв</span></div><div><b>9–20</b><span>Часы работы</span></div></div>
+</div>
+<div class="art"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<circle cx="190" cy="170" r="128" fill="#FFFFFF" stroke="#2B1A1D" stroke-width="14"/>
+<circle cx="190" cy="170" r="98" fill="#B23A5B" opacity=".16"/>
+<rect x="176" y="292" width="28" height="92" rx="14" fill="#2B1A1D"/>
+<path class="twinkle" d="M150 120 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10z" fill="#B23A5B"/>
+<g transform="rotate(28 300 290)" stroke="#2B1A1D" stroke-width="10" fill="none">
+ <circle cx="268" cy="330" r="22"/><circle cx="326" cy="330" r="22"/>
+ <path d="M280 312 L330 210 M314 312 L264 210" stroke-linecap="round"/>
+</g></svg><div class="stamp"><b>4,9</b>2 281 отзыв</div></div>
+</div></div>
+<section id="svc"><div class="wrap"><h2>Что мы делаем</h2><div class="svc"><div><h3>Стрижки и укладки</h3><p>Женские, мужские и детские. Укладка к празднику по записи на утро.</p></div><div><h3>Окрашивание</h3><p>От корней до сложных техник. Перед работой мастер подбирает оттенок при вас.</p></div><div><h3>Маникюр и педикюр</h3><p>С покрытием и без, инструменты проходят стерилизацию.</p></div><div><h3>Брови и ресницы</h3><p>Коррекция, окрашивание, ламинирование.</p></div><div><h3>Уход за волосами</h3><p>Восстановление и уход после окрашивания.</p></div><div><h3>Образ к событию</h3><p>Причёска и макияж к тою, выпускному, фотосессии.</p></div></div></div></section>
+<section id="price" class="band"><div class="wrap"><h2>Цены</h2><div class="price"><div><span>Стрижка женская</span><i></i><b>от 5 000 ₸</b></div><div><span>Окрашивание</span><i></i><b>от 15 000 ₸</b></div><div><span>Маникюр с покрытием</span><i></i><b>от 6 000 ₸</b></div><div><span>Брови: коррекция и окрашивание</span><i></i><b>от 4 000 ₸</b></div><div><span>Укладка</span><i></i><b>от 4 000 ₸</b></div></div><p class="small">Цены примерные, точные подтвердит администратор.</p></div></section>
+<section id="book"><div class="wrap book"><div><h2>Как записаться</h2><ol><li>Выберите услугу и удобный день в форме ниже.</li><li>Заявка сразу приходит нам в WhatsApp.</li><li>Администратор подтверждает время в течение 15 минут.</li></ol></div>
+<form id="f"><h3 style="margin:0;font-size:22px">Оставьте заявку</h3>
+<label>Ваше имя<input name="n" required autocomplete="name"></label>
+<label>Телефон<input name="p" required type="tel" inputmode="tel" autocomplete="tel"></label>
+<label>Услуга<select name="s"><option>Стрижки и укладки</option><option>Окрашивание</option><option>Маникюр и педикюр</option><option>Брови и ресницы</option><option>Уход за волосами</option><option>Образ к событию</option></select></label>
+<label>Дата<input name="d" type="date"></label>
+<button class="btn btn-acc" type="submit">Отправить в WhatsApp</button>
+<div class="ok" id="ok" role="status">Это концепт: на готовом сайте заявка сразу придёт вам в WhatsApp.</div></form></div></section>
+<section class="band"><div class="wrap rev"><div class="big">4,9</div><div><h2 style="margin-bottom:12px">Отзывы</h2><p>Средняя оценка в 2ГИС, 2 281 отзыв. На сайте отзывы подтягиваются из 2ГИС, клиенту не нужно искать.</p>
+<a class="btn btn-acc" href="https://2gis.kz/shymkent/firm/70000001068201067/tab/reviews">Читать отзывы в 2ГИС</a></div></div></section>
+<section><div class="wrap"><h2>Частые вопросы</h2><details><summary>Можно выбрать конкретного мастера?</summary><p>Да, в заявке напишите имя мастера, администратор подтвердит время.</p></details><details><summary>Сколько длится окрашивание?</summary><p>Обычно 2–4 часа, точнее мастер скажет после консультации.</p></details><details><summary>Если я опаздываю?</summary><p>Напишите в WhatsApp, мастер подвинет запись, если есть окно.</p></details></div></section>
+<section id="ct"><div class="wrap"><h2>Контакты</h2><div class="ct">
+<div><h3>Адрес</h3><p>проспект Кунаева, 79, Шымкент</p></div><div><h3>Часы работы</h3><p>ежедневно 9:00–20:00</p></div><div><h3>WhatsApp</h3><p>+77071950373</p></div></div>
+<div class="ctb"><a class="btn btn-acc" href="https://wa.me/77071950373">Написать в WhatsApp</a><a class="btn btn-line" href="https://2gis.kz/shymkent/firm/70000001068201067">Открыть в 2ГИС</a><a class="btn btn-line" href="https://instagram.com/salon.klara_sabyrzhan">Instagram</a></div></div></section>
+<div class="wrap"><footer>Это концепт сайта для Klara Sabyrzhan: его сделал <a href="https://token1267.github.io/">Tolybay Uakhit</a> без заказа, чтобы показать, как может выглядеть ваш сайт. Название, адрес и рейтинг взяты из 2ГИС, цены примерные.</footer></div>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show')});
+</script>
+</body>
+</html>
