@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Külki dental clinic, Shymkent (demo)</title>
+<meta name="description" content="Demo website for a dental clinic: prices, doctors, online booking, reviews. By Tolybay Uakhit.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2FD4A8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232FD4A8'/%3E%3Cpath d='M9 10c0-3 4-3 7-1.5C19 7 23 7 23 10c0 4-2 5-2 9 0 3-1.5 5-2.5 5S17 21 16 21s-1.5 3-2.5 3S11 22 11 19c0-4-2-5-2-9z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:title" content="Külki dental clinic, Shymkent (demo)">
+<meta property="og:image" content="https://token1267.github.io/work/kulki/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<p class="demo-bar" data-i18n="demo">Demo website by <a href="https://token1267.github.io/">Tolybay Uakhit</a>. The clinic, address, doctors and prices are made up.</p>
+
+<section class="hero">
+  <div class="panel">
+    <header class="top">
+      <a class="logo" href="#">Күлкі<span>.</span></a>
+      <nav aria-label="Menu">
+        <a href="#prices" data-i18n="navPrices">Prices</a>
+        <a href="#doctors" data-i18n="navDoctors">Doctors</a>
+        <a href="#contacts" data-i18n="navContacts">Contacts</a>
+        <a class="nav-cta" href="#book" data-i18n="navBook">Book</a>
+      </nav>
+    </header>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 data-i18n="h1">Dental care without fear or surprise bills.</h1>
+        <p class="lead" data-i18n="lead">A dental clinic in Shymkent: prices on the website, a treatment plan and a fixed quote at the first visit, a kids’ dentist on Saturdays.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="#book" data-i18n="ctaBook">Book online</a>
+          <a class="btn btn-line" href="#prices" data-i18n="ctaPrices">See prices</a>
+        </div>
+        <ul class="facts">
+          <li><b>4,9</b> <span data-i18n="fact1">on 2GIS, 312 reviews</span></li>
+          <li><b>9–21</b> <span data-i18n="fact2">open daily</span></li>
+          <li><b>0%</b> <span data-i18n="fact3">12-month installments</span></li>
+        </ul>
+      </div>
+      <div class="tooth-stage" id="toothStage" tabindex="0" role="button" aria-label="3D tooth model. Tap to see the implant" data-i18n-aria="toothAria">
+        <canvas id="tooth" aria-hidden="true"></canvas>
+        <div class="implant-tag" id="implantTag" aria-hidden="true">
+          <b data-i18n="implantName">Implant, all-inclusive</b>
+          <span data-i18n="implantPrice">from 180,000 ₸</span>
+        </div>
+        <p class="tooth-hint" data-i18n="toothHint">Hover or tap the tooth</p>
+        <img class="tooth-fallback" src="../og.jpg" width="1200" height="630" loading="lazy" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices" aria-labelledby="prices-title">
+  <div class="head">
+    <h2 id="prices-title" data-i18n="pricesTitle">Prices</h2>
+    <p data-i18n="pricesSub">The price on the website is the price on your bill. If the plan changes, we tell you first.</p>
+  </div>
+  <ul class="price-list">
+    <li class="free"><span data-i18n="p1">Consultation, X-ray and treatment plan</span><b>0 ₸</b></li>
+    <li><span data-i18n="p2">Cavity treatment</span><b data-i18n="p2v">from 18,000 ₸</b></li>
+    <li><span data-i18n="p3">Professional cleaning</span><b>22,000 ₸</b></li>
+    <li><span data-i18n="p4">Tooth extraction</span><b data-i18n="p4v">from 12,000 ₸</b></li>
+    <li><span data-i18n="p5">Zirconia crown</span><b>75,000 ₸</b></li>
+    <li class="star"><span data-i18n="p6">Osstem implant, all-inclusive</span><b data-i18n="p6v">from 180,000 ₸</b></li>
+    <li><span data-i18n="p7">ZOOM whitening</span><b>60,000 ₸</b></li>
+    <li><span data-i18n="p8">Kids’ appointment</span><b>8,000 ₸</b></li>
+  </ul>
+</section>
+
+<section class="doctors wrap" id="doctors" aria-labelledby="doctors-title">
+  <h2 id="doctors-title" data-i18n="docTitle">Doctors</h2>
+  <div class="doc-grid">
+    <article class="doc"><div class="ava ava-1">AS</div><h3>Aigerim Saparova</h3><p class="role" data-i18n="d1r">General dentist, 9 years</p><p data-i18n="d1q">“I treat root canals under a microscope and explain every step before I start.”</p></article>
+    <article class="doc"><div class="ava ava-2">NZ</div><h3 data-i18n="d2n">Nurlan Zhumabekov</h3><p class="role" data-i18n="d2r">Implant surgeon, 12 years</p><p data-i18n="d2q">“I’ve placed implants since 2014, more than fifteen hundred of them.”</p></article>
+    <article class="doc"><div class="ava ava-3">DK</div><h3>Dina Kim</h3><p class="role" data-i18n="d3r">Kids’ dentist</p><p data-i18n="d3q">“The first visit is just to meet: we look, we play, we don’t treat anything.”</p></article>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-title">
+  <div class="book-panel">
+    <div class="book-copy">
+      <h2 id="book-title" data-i18n="bookTitle">Book online</h2>
+      <p data-i18n="bookSub">Pick a service, a day and a time. The front desk confirms on WhatsApp within 15 minutes.</p>
+    </div>
+    <form class="book-form" id="bookForm">
+      <label><span data-i18n="fService">Service</span>
+        <select name="service" id="service">
+          <option data-i18n="s1">Consultation</option>
+          <option data-i18n="s2">Treatment</option>
+          <option data-i18n="s3">Cleaning</option>
+          <option data-i18n="s4">Implant</option>
+          <option data-i18n="s5">Kids’ appointment</option>
+        </select>
+      </label>
+      <fieldset><legend data-i18n="fDay">Day</legend><div class="chips" id="days"></div></fieldset>
+      <fieldset><legend data-i18n="fTime">Time</legend><div class="chips" id="times"></div></fieldset>
+      <div class="two">
+        <label><span data-i18n="fName">Name</span><input type="text" name="name" autocomplete="given-name" required></label>
+        <label><span data-i18n="fPhone">Phone</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label>
+      </div>
+      <button class="btn btn-ink" type="submit" data-i18n="fSubmit">Book</button>
+      <p class="book-done" id="bookDone" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="reviews wrap" aria-labelledby="rev-title">
+  <h2 id="rev-title" data-i18n="revTitle">Reviews from 2GIS</h2>
+  <div class="rev-grid">
+    <blockquote><p data-i18n="r1">“I was scared after a bad experience. Aigerim showed me everything on the X-ray and named the price before starting. Two teeth fixed in one visit.”</p><cite data-i18n="r1a">Gulnara</cite></blockquote>
+    <blockquote><p data-i18n="r2">“Got an implant. The price matched the website to the last tenge, and the installment plan took five minutes.”</p><cite>Yerlan</cite></blockquote>
+    <blockquote><p data-i18n="r3">“My five-year-old asked to come back. For us that’s a small miracle.”</p><cite>Madina</cite></blockquote>
+  </div>
+</section>
+
+<section class="contacts wrap" id="contacts" aria-labelledby="ct-title">
+  <h2 id="ct-title" data-i18n="ctTitle">Contacts</h2>
+  <div class="ct-grid">
+    <div><h3 data-i18n="ctWhere">Address</h3><p data-i18n="ctAddr">50 Baitursynov St, Shymkent (demo address)</p></div>
+    <div><h3 data-i18n="ctWhen">Hours</h3><p data-i18n="ctHours">Every day, 9:00–21:00</p></div>
+    <div class="ct-actions">
+      <a class="btn btn-mint" href="#" data-i18n="ct2gis">Open in 2GIS</a>
+      <a class="btn btn-line-ink" href="#" data-i18n="ctWa">Message on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  <p data-i18n="foot">Külki is a demo website by <a href="https://token1267.github.io/">Tolybay Uakhit</a>. The clinic, address, doctors, reviews and prices are made up.</p>
+</footer>
+
+<script type="module" src="../scene.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
