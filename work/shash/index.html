@@ -61,6 +61,8 @@ a { color: inherit; }
 .chair__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .chair canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .chair__fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; display: none; }
+.chair__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s; }
+.chair canvas { opacity: 0; transition: opacity .8s; } .is-ready canvas { opacity: 1; } .is-ready .chair__poster { opacity: 0; }
 .chair__copy { position: absolute; inset: 0; pointer-events: none; }
 .chair__line { position: absolute; max-width: 520px; opacity: 0; }
 .chair__line h2 { font: 800 clamp(34px, 4.6vw, 72px)/.95 Unbounded, sans-serif; letter-spacing: -.04em; margin: 0 0 16px; text-transform: uppercase; }
@@ -170,6 +172,7 @@ a { color: inherit; }
   <section class="chair" id="chair" aria-label="Кресло">
     <div class="chair__stage">
       <img class="chair__fallback" src="assets/img/photo-f116285951-1280.jpg" alt="">
+      <img class="chair__poster" src="assets/3d/poster.jpg" alt="" aria-hidden="true">
       <canvas aria-hidden="true"></canvas>
       <div class="chair__copy">
         <div class="chair__line"><h2>Кресло, где не торопят</h2><p>Сорок минут только на вас. Следующий клиент записан на своё время, а не ждёт у двери.</p></div>
@@ -407,24 +410,27 @@ ScrollTrigger.create({ trigger: '.hero', start: 'bottom top', endTrigger: '#book
 // CHAIR: a real Poly Haven model with PBR textures, lit by a studio HDRI; the scroll turns it
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const stage = document.querySelector('.chair__stage'), canvas = stage.querySelector('canvas');
-const fallback = () => { stage.querySelector('.chair__fallback').style.display = 'block'; canvas.style.display = 'none'; };
+const fallback = () => { stage.querySelector('.chair__poster').style.opacity = 1; canvas.style.display = 'none'; };
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { fallback(); }
+const small = innerWidth <= 720 || matchMedia('(pointer: coarse)').matches;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { fallback(); }
 if (renderer) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 50);
   try {
-    const [hdr, gltf] = await Promise.all([new HDRLoader().loadAsync('assets/3d/studio.hdr'), new GLTFLoader().loadAsync('assets/3d/chair.gltf')]);
-    hdr.mapping = THREE.EquirectangularReflectionMapping; scene.environment = hdr; scene.environmentIntensity = 0.9;
+    // studio light built in code (no download): a PMREM of RoomEnvironment, as in the threejs-lighting skill
+    const pmrem = new THREE.PMREMGenerator(renderer); const room = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(room, 0.04).texture; scene.environmentIntensity = 0.75; room.dispose(); pmrem.dispose();
+    const gltf = await new GLTFLoader().loadAsync(small ? 'assets/3d/1k/chair.gltf' : 'assets/3d/chair.gltf');
 
     const key = new THREE.DirectionalLight(0xfff0dc, 2.4); key.position.set(2.5, 4, 2); key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048); key.shadow.normalBias = 0.02;
+    key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); key.shadow.normalBias = 0.02;
     Object.assign(key.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: .5, far: 12 }); key.shadow.camera.updateProjectionMatrix();
     const rim = new THREE.DirectionalLight(0x8fc7d4, 1.6); rim.position.set(-3, 2.5, -3);
     scene.add(key, rim);
@@ -467,9 +473,11 @@ if (renderer) {
       timer.update(); const t = timer.getElapsed(), m = innerWidth <= 720 ? 1.45 : 1;
       pivot.rotation.y = st.rot + Math.sin(t * .5) * .04 + px * .25;
       camera.position.set(Math.sin(.35) * st.dist * m, st.y + py * .15, Math.cos(.35) * st.dist * m);
-      camera.lookAt(0, H * st.look * (m > 1 ? .8 : 1), 0);
+      camera.lookAt(0, H * st.look * (m > 1 ? 1.25 : 1), 0);
       renderer.render(scene, camera);
     });
+    renderer.compile(scene, camera); renderer.render(scene, camera);
+    stage.classList.add('is-ready');
     window.__chairReady = true;
   } catch (e) { console.error(e); fallback(); }
 }
