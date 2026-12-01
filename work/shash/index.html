@@ -88,7 +88,9 @@ a { color: inherit; }
 .slide__num { position: absolute; top: 90px; right: var(--pad); color: #fff; font: 500 14px Onest; opacity: .8; margin: 0; }
 .s-dark .slide__word { color: rgba(18,18,18,.88); } .s-dark .slide__info, .s-dark .slide__price, .s-dark .slide__num, .s-dark .tool { color: var(--ink); }
 @media (max-width: 720px) {
-  .slide__photo { --pw: 40vw; top: calc(37% - var(--pw) * 2 / 3); } .slide__word { font-size: 26vw; bottom: 26vh; }
+  .slide__word { font-size: 26vw; top: 15svh; bottom: auto; align-items: flex-start; }
+  .slide__photo { --pw: 44vw; top: calc(15svh + 25vw); }
+  .slide .tool:last-of-type { display: none; }
   .slide__info { bottom: 176px; right: var(--pad); } .slide__price { bottom: 92px; left: var(--pad); right: auto; text-align: left; }
   .slide__info p { font-size: 16px; } .tool { width: 64px; }
 }
