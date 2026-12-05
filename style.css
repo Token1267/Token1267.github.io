@@ -34,6 +34,7 @@ img { max-width: 100%; }
 .top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font-size: .9rem; }
 .top nav a { text-decoration: none; color: var(--muted); transition: color .2s ease; }
 .top nav a:hover { color: var(--ink); }
+.top .lang { color: var(--ink); border: 1px solid rgba(243,236,228,.35); border-radius: 99px; padding: 6px 11px; font-size: .78rem; letter-spacing: .06em; }
 .top .pill { color: var(--bg); background: var(--ink); padding: 9px 16px; border-radius: 99px; font-weight: 600; }
 .top .pill:hover { color: var(--bg); background: #fff; }
 
