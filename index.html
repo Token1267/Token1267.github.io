@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,12 +45,14 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<a class="skip" href="#build">Skip the street</a>
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="tour hero" id="top" aria-label="Tolybay Uakhit, web designer and developer">
+  <div class="tour-sticky">
   <div class="hero-panel">
     <header class="top">
-      <a class="brand" href="#">Tolybay Uakhit</a>
+      <a class="brand" href="#top">Tolybay Uakhit</a>
       <nav aria-label="Main">
         <a href="#work">Work</a>
         <a href="#build">What I build</a>
@@ -60,23 +62,77 @@
     </header>
 
     <div class="hero-grid">
-      <div class="hero-copy">
-        <h1 id="hero-title">Websites for every shop on the street.</h1>
-        <p class="lead">Cafés, clinics, bakeries, gyms, hotels, shops: I design and build websites for any business. Simple and fast, or with interactive 3D, like this street.</p>
-        <div class="actions">
-          <a class="btn btn-white" href="#contact">Get a free concept</a>
-          <a class="btn btn-outline-white" href="#work">See the work</a>
+      <div class="tour-text">
+        <div class="step is-on" data-step="0">
+          <h1 id="hero-title">Websites for every shop on the street.</h1>
+          <p class="lead">Every building on this street is a site I built. Scroll to walk past them, or tap one to open it.</p>
+          <div class="actions">
+            <a class="btn btn-white" href="#work">Walk the street</a>
+            <a class="btn btn-outline-white" href="#contact">Get a free concept</a>
+          </div>
         </div>
+        <article class="step" data-step="1" aria-labelledby="s1">
+          <p class="trade"><b>01</b> Barbershop</p>
+          <h2 id="s1">Shash</h2>
+          <p class="step-text">A barbershop in Aktau. A real 3D barber chair turns as you scroll, each service floods the screen in its own colour, booking takes three taps.</p>
+          <ul class="tags"><li>3D chair</li><li>Scroll animation</li><li>Online booking</li></ul>
+          <div class="actions"><a class="btn btn-white" href="work/shash/">Open the live demo</a></div>
+          <img class="thumb" src="assets/shash.jpg" alt="" loading="lazy" width="1280" height="769">
+        </article>
+        <article class="step" data-step="2" aria-labelledby="s2">
+          <p class="trade"><b>02</b> Dental clinic</p>
+          <h2 id="s2">Күлкі</h2>
+          <p class="step-text">A clinic in Shymkent. Tap the 3D tooth and the crown lifts to show the implant and its price. Doctors, prices in tenge, booking by day and time.</p>
+          <ul class="tags"><li>3D tooth</li><li>Online booking</li><li>RU / KZ</li></ul>
+          <div class="actions"><a class="btn btn-white" href="work/kulki/">Open the live demo</a></div>
+          <img class="thumb" src="assets/kulki.jpg" alt="" loading="lazy" width="1280" height="769">
+        </article>
+        <article class="step" data-step="3" aria-labelledby="s3">
+          <p class="trade"><b>03</b> Kitchen maker</p>
+          <h2 id="s3">Archa</h2>
+          <p class="step-text">Move the slider to the length of your wall: the 3D kitchen, the drawing and the price update at once. A real number before the first call.</p>
+          <ul class="tags"><li>3D configurator</li><li>Live price</li></ul>
+          <div class="actions"><a class="btn btn-white" href="https://token1267.github.io/archa-demo/">Open the live demo</a></div>
+          <img class="thumb" src="assets/archa.jpg" alt="" loading="lazy" width="1280" height="769">
+        </article>
+        <article class="step" data-step="4" aria-labelledby="s4">
+          <p class="trade"><b>04</b> Renovation</p>
+          <h2 id="s4">Rovno</h2>
+          <p class="step-text">A cost calculator gives a price range before anyone calls, and the request opens WhatsApp with the details already typed in.</p>
+          <ul class="tags"><li>Cost calculator</li><li>WhatsApp requests</li><li>3D room</li></ul>
+          <div class="actions"><a class="btn btn-white" href="https://token1267.github.io/rovno-demo/">Open the live demo</a></div>
+          <img class="thumb" src="assets/rovno.jpg" alt="" loading="lazy" width="1280" height="769">
+        </article>
+        <article class="step" data-step="5" aria-labelledby="s5">
+          <p class="trade"><b>05</b> Hotel</p>
+          <h2 id="s5">Tamshy</h2>
+          <p class="step-text">An evening city in 3D. Rooms free on your dates light up, and scrolling flies the camera through a window into the room.</p>
+          <ul class="tags"><li>three.js scene</li><li>Direct booking</li><li>3 languages</li></ul>
+          <div class="actions"><a class="btn btn-white" href="https://token1267.github.io/hotel-demo/en/">Open the live demo</a></div>
+          <img class="thumb" src="assets/hotel-poster.jpg" alt="" loading="lazy" width="1280" height="769">
+        </article>
+        <article class="step" data-step="6" aria-labelledby="s6">
+          <p class="trade"><b>06</b> Your business</p>
+          <h2 id="s6">Yours is next.</h2>
+          <p class="step-text">This lot is still empty. Tell me what you do, and within a day I'll send a free concept of your site on your own prices and photos.</p>
+          <div class="actions"><a class="btn btn-white" href="#contact">Get a free concept</a></div>
+          <p class="small">All five sites are demos with made-up names, built to show the approach.</p>
+        </article>
       </div>
 
       <div class="street-stage" id="streetStage">
-        <canvas id="street" role="img" aria-label="A small 3D street with a café, a clinic, a hotel, a bakery, a gym and a shop. Cars drive along the road."></canvas>
+        <canvas id="street" role="img" aria-label="A 3D street: a barbershop, a dental clinic, a kitchen showroom, a renovation office, a hotel and an empty shop. Each building opens one of my demo sites."></canvas>
         <div class="street-label" id="streetLabel" aria-hidden="true"></div>
-        <img class="street-fallback" src="assets/street.jpg" width="1200" height="800" loading="lazy" alt="A small 3D street with a café, a clinic, a hotel, a bakery, a gym and a shop">
-        <p class="street-hint">Hover or tap a building: it shows what that business needs on its website.</p>
+        <img class="street-fallback" src="assets/street.jpg" width="974" height="1000" alt="">
+        <p class="street-hint" id="streetHint">Scroll to walk the street · tap a building to open it</p>
       </div>
     </div>
+    <nav class="dots" aria-label="Street stops">
+      <button data-go="1" aria-label="Shash"></button><button data-go="2" aria-label="Күлкі"></button><button data-go="3" aria-label="Archa"></button><button data-go="4" aria-label="Rovno"></button><button data-go="5" aria-label="Tamshy"></button><button data-go="6" aria-label="Your business"></button>
+    </nav>
   </div>
+  </div>
+  <span class="tour-anchor" id="work"></span>
 </section>
 
 <div class="ticker" aria-hidden="true">
@@ -87,85 +143,6 @@
 </div>
 
 <main>
-  <section class="work wrap" id="work" aria-labelledby="work-title">
-    <div class="head">
-      <h2 id="work-title">Selected work</h2>
-      <p>Five demo projects in five different trades. Each one is a working site you can open and click through.</p>
-    </div>
-
-    <article class="case case-stone">
-      <div class="case-text">
-        <p class="trade">Barbershop</p>
-        <h3>Shash barbershop</h3>
-        <p>A barbershop in Aktau. The name opens into a window with a haircut, a real 3D barber chair turns as you scroll, each service floods the screen in its own colour. Booking in three taps, no phone calls.</p>
-        <ul class="tags"><li>3D chair</li><li>Scroll animation</li><li>Online booking</li></ul>
-        <a class="btn btn-ink" href="work/shash/">Open the live demo</a>
-      </div>
-      <a class="case-shot" href="work/shash/" tabindex="-1" aria-hidden="true">
-        <span class="browser"><span class="bar"><i></i><i></i><i></i></span>
-          <img src="assets/shash.jpg" alt="" loading="lazy" style="width:100%;display:block">
-        </span>
-      </a>
-    </article>
-
-    <article class="case case-mint">
-      <div class="case-text">
-        <p class="trade">Dental clinic</p>
-        <h3>Күлкі dentistry</h3>
-        <p>A clinic in Shymkent. Tap the live 3D tooth and the crown lifts to show the implant and its price. Prices in tenge, doctors, online booking with day and time, reviews from 2GIS, Russian and Kazakh.</p>
-        <ul class="tags"><li>3D tooth</li><li>Online booking</li><li>RU / KZ</li></ul>
-        <a class="btn btn-ink" href="work/kulki/">Open the live demo</a>
-      </div>
-      <a class="case-shot" href="work/kulki/" tabindex="-1" aria-hidden="true">
-        <span class="browser"><span class="bar"><i></i><i></i><i></i></span>
-          <video class="autoplay" muted loop playsinline preload="none" poster="assets/kulki.jpg"><source src="assets/kulki.mp4" type="video/mp4"></video>
-        </span>
-      </a>
-    </article>
-
-    <article class="case case-sage">
-      <div class="case-text">
-        <p class="trade">Furniture maker</p>
-        <h3>Archa kitchens</h3>
-        <p>Move the slider to the length of your wall: the 3D kitchen, the drawing and the price update at once. The visitor gets a real number before calling.</p>
-        <ul class="tags"><li>3D configurator</li><li>Live price</li><li>Drawing view</li></ul>
-        <a class="btn btn-ink" href="https://token1267.github.io/archa-demo/">Open the live demo</a>
-      </div>
-      <a class="case-shot" href="https://token1267.github.io/archa-demo/" tabindex="-1" aria-hidden="true">
-        <span class="browser"><span class="bar"><i></i><i></i><i></i></span><img src="assets/archa.jpg" width="1280" height="769" loading="lazy" alt=""></span>
-      </a>
-    </article>
-
-    <article class="case case-sky">
-      <div class="case-text">
-        <p class="trade">Renovation company</p>
-        <h3>Rovno renovation</h3>
-        <p>A cost calculator gives a price range before the first call, and the request form opens WhatsApp with the details already typed in.</p>
-        <ul class="tags"><li>Cost calculator</li><li>WhatsApp requests</li><li>3D room</li></ul>
-        <a class="btn btn-ink" href="https://token1267.github.io/rovno-demo/">Open the live demo</a>
-      </div>
-      <a class="case-shot" href="https://token1267.github.io/rovno-demo/" tabindex="-1" aria-hidden="true">
-        <span class="browser"><span class="bar"><i></i><i></i><i></i></span><img src="assets/rovno.jpg" width="1280" height="769" loading="lazy" alt=""></span>
-      </a>
-    </article>
-
-    <article class="case case-navy">
-      <div class="case-text">
-        <p class="trade">Hotel</p>
-        <h3>Tamshy Hotel</h3>
-        <p>A 3D evening scene: rooms that are free on the chosen dates light up, and scrolling flies the camera through a window into the room.</p>
-        <ul class="tags"><li>three.js scene</li><li>Direct booking</li><li>3 languages</li></ul>
-        <a class="btn btn-white" href="https://token1267.github.io/hotel-demo/en/">Open the live demo</a>
-      </div>
-      <a class="case-shot" href="https://token1267.github.io/hotel-demo/en/" tabindex="-1" aria-hidden="true">
-        <span class="browser"><span class="bar"><i></i><i></i><i></i></span>
-          <video class="autoplay" muted loop playsinline preload="none" poster="assets/hotel-poster.jpg"><source src="assets/hotel.mp4" type="video/mp4"></video>
-        </span>
-      </a>
-    </article>
-    <p class="note">All five are demos with made-up names, built to show the approach. Shash is in Russian, Күлкі in Russian and Kazakh, Archa and Rovno in Russian, Tamshy in English, Russian and Kazakh.</p>
-  </section>
-
   <section class="build wrap" id="build" aria-labelledby="build-title">
     <div class="head">
       <h2 id="build-title">What I build</h2>
@@ -275,6 +252,7 @@
   <p>The street at the top is live three.js, built by hand.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script type="module" src="scene.js"></script>
 <script src="main.js" defer></script>
 </body>

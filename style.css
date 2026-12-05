@@ -287,3 +287,92 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .btn, .browser, .rows li, .rows p, .faq summary::after, .street-stage canvas, .street-label { transition: none; }
 }
+
+/* ---------- Street tour: the hero is a pinned 3D street, scroll walks past each project ---------- */
+.tour { position: relative; padding: 12px; }
+.js .tour { height: calc(100svh + 6 * 85svh); }
+.js .tour-sticky { position: sticky; top: 12px; }
+.js .tour .hero-panel { height: calc(100svh - 24px); min-height: 0; }
+.tour-anchor { position: absolute; left: 0; top: calc(85svh + 12px); }
+.tour .hero-grid { min-height: 0; }
+.tour-text { position: relative; align-self: stretch; padding: 0 0 clamp(32px, 6vh, 72px) clamp(20px, 3vw, 40px); z-index: 2; }
+.step { padding-right: 12px; }
+.js .step {
+  position: absolute; left: clamp(20px, 3vw, 40px); right: 0; top: 50%;
+  opacity: 0; visibility: hidden;
+  transform: translateY(calc(-50% + 28px));
+  transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1), visibility 0s linear .6s;
+}
+.js .step.is-on { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: .08s, .08s, 0s; }
+.js .step.is-past { transform: translateY(calc(-50% - 28px)); }
+.no-js .step + .step { margin-top: 64px; }
+.step .trade { color: var(--on-blue); font-weight: 600; display: flex; align-items: center; gap: 12px; }
+.step .trade b { background: #fff; color: var(--blue); border-radius: 999px; padding: 4px 11px; font-weight: 800; font-size: .85rem; }
+.step h2 {
+  margin-top: 14px;
+  font-size: clamp(3.2rem, 7.4vw, 7.6rem); font-weight: 880; font-stretch: 118%;
+  line-height: .86; letter-spacing: -0.045em;
+}
+.step-text { margin-top: 20px; font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.5; color: var(--on-blue); max-width: 30em; }
+.step .tags { margin: 20px 0 0; color: #fff; }
+.step .tags li { border-color: rgba(255,255,255,.55); }
+.step .actions { margin-top: 24px; }
+.step .small { margin-top: 18px; font-size: .9rem; color: var(--on-blue); }
+.thumb {
+  display: block; width: min(320px, 70%); height: auto; margin-top: 28px;
+  border-radius: 14px; border: 5px solid #fff;
+  box-shadow: 0 24px 50px rgba(10, 14, 60, .35);
+  transform: rotate(-2deg);
+}
+.dots { position: absolute; left: clamp(20px, 3vw, 40px); bottom: clamp(16px, 2.6vh, 26px); display: flex; gap: 8px; z-index: 3; }
+.no-js .dots { display: none; }
+.dots button {
+  width: 30px; height: 6px; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
+  background: rgba(255,255,255,.35); transition: background .3s ease, width .3s ease;
+}
+.dots button.on { background: #fff; width: 48px; }
+.dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.street-hint { transition: opacity .4s ease; }
+.street-hint.gone { opacity: 0; }
+.street-fallback { display: block; opacity: 1; transition: opacity .6s ease; }
+.street-stage.ready .street-fallback { opacity: 0; pointer-events: none; }
+.street-stage.no-webgl .street-fallback { opacity: 1; }
+.street-label em { font-style: normal; color: var(--blue); font-weight: 700; }
+
+@media (max-height: 820px) and (min-width: 961px) { .thumb { display: none; } }
+@media (max-width: 960px) {
+  .js .tour .hero-grid { grid-template-rows: minmax(0, 1fr) auto; }
+  .tour-text { padding: 0 20px; }
+  .js .step { left: 20px; right: 20px; top: auto; bottom: 8px; transform: translateY(28px); }
+  .js .step.is-on { transform: none; }
+  .js .step.is-past { transform: translateY(-28px); }
+  .thumb { display: none; }
+  .js .tour .street-stage { height: 44svh; min-height: 0; }
+  .dots { left: auto; right: 20px; bottom: auto; top: 22px; }
+  .step h2 { font-size: clamp(3rem, 13vw, 5rem); }
+}
+@media (max-width: 640px) {
+  .tour { padding: 8px; }
+  .js .tour-sticky { top: 8px; }
+  .js .tour .hero-panel { height: calc(100svh - 16px); }
+  .tour-text { padding: 0 18px; }
+  .js .step { left: 18px; right: 18px; }
+  .step .tags { display: none; }
+  .step-text { margin-top: 12px; font-size: .98rem; }
+  .step .actions { margin-top: 16px; }
+  .tour h1 { font-size: clamp(2.6rem, 12.5vw, 3.6rem); }
+  .tour .lead { margin-top: 14px; font-size: 1rem; }
+  .tour .actions { margin-top: 18px; }
+  .dots { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .js .step, .dots button, .street-hint { transition: none; } }
+html.lenis, html.lenis body { scroll-behavior: auto; height: auto; }
+@media (max-width: 640px) {
+  .js .tour .street-stage { height: 40svh; }
+  .tour h1 { font-size: clamp(2.3rem, 10.6vw, 3.1rem); }
+  .step h2 { font-size: clamp(2.6rem, 12vw, 3.8rem); margin-top: 10px; }
+  .tour .step[data-step="0"] .btn-outline-white, .step .small { display: none; }
+  .tour .btn { padding-top: 13px; padding-bottom: 13px; }
+  .street-hint { font-size: .8rem; bottom: 10px; }
+}
+@media (max-width: 640px) { .street-hint { display: none; } }

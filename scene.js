@@ -1,10 +1,69 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const canvas = document.getElementById('street');
 const stageEl = document.getElementById('streetStage');
 const label = document.getElementById('streetLabel');
+const hint = document.getElementById('streetHint');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = Math.min(window.innerWidth, window.innerHeight) < 700;
+
+/* ---------- the tour: scroll position → which stop of the street we are at ---------- */
+const tourEl = document.querySelector('.tour');
+const steps = [...document.querySelectorAll('.tour .step')];
+const dots = [...document.querySelectorAll('.dots button')];
+const STOPS = 6;
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+let progress = 0;          // 0 = overview, 1..6 = building stops
+let activeStep = -1;
+
+const tourTotal = () => Math.max(1, tourEl.offsetHeight - window.innerHeight);
+const readProgress = () => {
+  const r = tourEl.getBoundingClientRect();
+  progress = clamp01(-r.top / tourTotal()) * STOPS;
+  const s = Math.min(STOPS, Math.floor(progress + 0.5));
+  if (s !== activeStep) {
+    activeStep = s;
+    steps.forEach((el, i) => {
+      el.classList.toggle('is-on', i === s);
+      el.classList.toggle('is-past', i < s);
+      el.inert = i !== s;
+    });
+    dots.forEach((d, i) => d.classList.toggle('on', i + 1 === s));
+  }
+  if (hint) hint.classList.toggle('gone', progress > 0.3);
+};
+
+let lenis = null;
+if (!reduce && window.Lenis) {
+  lenis = new window.Lenis({ lerp: 0.09 });
+  document.documentElement.classList.add('lenis');
+  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
+const scrollToY = (y) => {
+  if (lenis) lenis.scrollTo(y, { duration: 1.3 });
+  else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+};
+const stopY = (i) => tourEl.offsetTop + (i / STOPS) * tourTotal() + 2;
+const goTo = (url) => {
+  if (url.startsWith('#')) { const el = document.querySelector(url); if (el) scrollToY(el.getBoundingClientRect().top + window.scrollY - 8); }
+  else window.location.href = url;
+};
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute('href');
+  e.preventDefault();
+  if (id === '#top' || id === '#') scrollToY(0);
+  else if (id === '#work') scrollToY(stopY(1));
+  else goTo(id);
+});
+dots.forEach((d) => d.addEventListener('click', () => scrollToY(stopY(+d.dataset.go))));
+window.addEventListener('scroll', readProgress, { passive: true });
+window.addEventListener('resize', readProgress);
+readProgress();
 
 function webglOK() {
   try {
@@ -18,7 +77,7 @@ async function start() {
   try { await document.fonts.load('800 80px Archivo'); } catch (e) { /* system font is fine */ }
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -28,11 +87,14 @@ async function start() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
 
-  scene.add(new THREE.HemisphereLight(0xdde4ff, 0xffe0c2, 1.5));
-  const sun = new THREE.DirectionalLight(0xfff1de, 2.6);
+  // soft studio light for reflections, one sun for shape and shadows
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  scene.add(new THREE.HemisphereLight(0xdde4ff, 0xffe0c2, 0.75));
+  const sun = new THREE.DirectionalLight(0xfff1de, 2.3);
   sun.position.set(-6, 11, 7);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 });
   sun.shadow.radius = 5;
   sun.shadow.bias = -0.0004;
@@ -85,12 +147,12 @@ async function start() {
   const doorMat = mat(0x232842, { roughness: 0.4 });
 
   const shops = [
-    { name: 'Café', info: 'menu, table booking, delivery', w: 2.0, h: 1.9, d: 2.3, color: 0xFF8B66, sign: 'CAFÉ', sbg: '#21264A', sfg: '#FFFFFF', awning: ['#FF8B66', '#FFF4EC'] },
-    { name: 'Clinic', info: 'services, prices, online booking', w: 1.8, h: 2.7, d: 2.4, color: 0xC9F0E1, sign: '+ CLINIC', sbg: '#17A673', sfg: '#FFFFFF' },
-    { name: 'Hotel', info: 'rooms, dates, direct booking', w: 2.1, h: 3.7, d: 2.6, color: 0x9EB1FF, sign: 'HOTEL', sbg: '#21264A', sfg: '#FFD66B', litShare: 0.55 },
-    { name: 'Bakery', info: 'catalogue, pre-orders, pickup times', w: 1.7, h: 1.6, d: 2.1, color: 0xFFD76E, sign: 'BAKERY', sbg: '#FFFFFF', sfg: '#E0507E', awning: ['#FF9DBF', '#FFFFFF'] },
-    { name: 'Gym', info: 'class schedule, trainers, memberships', w: 1.9, h: 2.2, d: 2.4, color: 0x2D3254, sign: 'GYM', sbg: '#C8F25A', sfg: '#1B1F38' },
-    { name: 'Shop', info: 'products, cart, delivery', w: 1.75, h: 1.9, d: 2.2, color: 0xFFAACB, sign: 'SHOP', sbg: '#21264A', sfg: '#FFFFFF', awning: ['#3D4BF2', '#FFFFFF'] },
+    { name: 'Shash', info: 'Barbershop · 3D chair, booking in 3 taps', url: 'work/shash/', w: 1.8, h: 2.0, d: 2.3, color: 0x2C7F93, sign: 'SHASH', sbg: '#14172B', sfg: '#DEDAD3', awning: ['#14172B', '#DEDAD3'], pole: true },
+    { name: 'Күлкі', info: 'Dental clinic · 3D tooth, online booking', url: 'work/kulki/', w: 1.8, h: 2.7, d: 2.4, color: 0xCFF3E6, sign: 'KÜLKI +', sbg: '#2FD4A8', sfg: '#0E2A3B' },
+    { name: 'Archa', info: 'Kitchens · 3D configurator, live price', url: 'https://token1267.github.io/archa-demo/', w: 2.0, h: 1.8, d: 2.3, color: 0xB4CDA8, sign: 'ARCHA', sbg: '#2F3B2C', sfg: '#F3E9D2', awning: ['#C79B6A', '#F3E9D2'] },
+    { name: 'Rovno', info: 'Renovation · cost calculator, WhatsApp', url: 'https://token1267.github.io/rovno-demo/', w: 1.8, h: 2.3, d: 2.4, color: 0xFFD76E, sign: 'ROVNO', sbg: '#21264A', sfg: '#FFD76E', scaffold: true },
+    { name: 'Tamshy', info: 'Hotel · 3D evening city, direct booking', url: 'https://token1267.github.io/hotel-demo/en/', w: 2.1, h: 3.7, d: 2.6, color: 0x4A55A8, sign: 'TAMSHY', sbg: '#14172B', sfg: '#FFD66B', litShare: 0.6 },
+    { name: 'Your business', info: 'This lot is free · concept in a day', url: '#contact', w: 1.75, h: 1.7, d: 2.2, color: 0xFFFFFF, sign: 'YOURS?', sbg: '#FF5C8A', sfg: '#FFFFFF', litShare: 0, empty: true },
   ];
 
   const gap = 0.16;
@@ -98,6 +160,7 @@ async function start() {
   let cursor = -total / 2;
   const frontZ = 0.2;
   const buildings = [];
+  let poleTex = null;
   let rand = 3;
   const rnd = () => { rand = (rand * 16807) % 2147483647; return (rand - 1) / 2147483646; };
 
@@ -105,7 +168,7 @@ async function start() {
     const g = new THREE.Group();
     g.position.x = cursor + b.w / 2;
     cursor += b.w + gap;
-    g.userData = { name: b.name, info: b.info, h: b.h, lift: 0 };
+    g.userData = { name: b.name, info: b.info, url: b.url, w: b.w, h: b.h, lift: 0 };
 
     put(g, rbox(b.w, b.h, b.d, 0.07), mat(b.color), 0, b.h / 2, frontZ - b.d / 2);
     // roof parapet and a small unit on top
@@ -123,7 +186,7 @@ async function start() {
       }
     }
     // ground floor: shop window and door
-    put(g, new THREE.BoxGeometry(b.w * 0.5, 0.55, 0.05), lit, -b.w * 0.16, 0.48, frontZ + 0.01, false);
+    put(g, new THREE.BoxGeometry(b.w * 0.5, 0.55, 0.05), b.empty ? glass : lit, -b.w * 0.16, 0.48, frontZ + 0.01, false);
     put(g, new THREE.BoxGeometry(0.36, 0.72, 0.05), doorMat, b.w * 0.3, 0.5, frontZ + 0.01, false);
     // sign board
     const sign = put(g, new THREE.BoxGeometry(b.w * 0.82, 0.26, 0.06), [
@@ -135,6 +198,30 @@ async function start() {
     if (b.awning) {
       const aw = put(g, new THREE.BoxGeometry(b.w * 0.86, 0.05, 0.45), new THREE.MeshStandardMaterial({ map: stripeTex(b.awning[0], b.awning[1]), roughness: 0.7 }), 0, 0.86, frontZ + 0.24);
       aw.rotation.x = 0.32;
+    }
+    // barber pole with turning stripes
+    if (b.pole) {
+      const pt = tex((ctx, w, h) => {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        const cols = ['#E8453C', '#ffffff', '#2D5BD8', '#ffffff'];
+        for (let i = -4; i < 8; i++) {
+          ctx.fillStyle = cols[((i % 4) + 4) % 4];
+          ctx.beginPath(); ctx.moveTo(0, i * 32); ctx.lineTo(w, i * 32 - 40); ctx.lineTo(w, i * 32 - 8); ctx.lineTo(0, i * 32 + 32); ctx.fill();
+        }
+      }, 64, 128);
+      pt.wrapS = pt.wrapT = THREE.RepeatWrapping;
+      const pole = put(g, new THREE.CylinderGeometry(0.07, 0.07, 0.52, 20), new THREE.MeshStandardMaterial({ map: pt, roughness: 0.3 }), -b.w / 2 + 0.16, 0.95, frontZ + 0.13);
+      put(g, new THREE.SphereGeometry(0.075, 16, 10), mat(0x14172B, { roughness: 0.3, metalness: 0.4 }), -b.w / 2 + 0.16, 1.24, frontZ + 0.13);
+      poleTex = pt;
+    }
+    // renovation scaffolding
+    if (b.scaffold) {
+      const sm = mat(0xF2853D, { roughness: 0.5 });
+      [-b.w / 2 + 0.1, 0, b.w / 2 - 0.1].forEach((x) => put(g, new THREE.CylinderGeometry(0.025, 0.025, b.h + 0.3, 8), sm, x, (b.h + 0.3) / 2, frontZ + 0.32));
+      [1.35, 2.05].forEach((y) => {
+        put(g, new THREE.BoxGeometry(b.w, 0.04, 0.26), mat(0xD9B98A), 0, y, frontZ + 0.24);
+        put(g, new THREE.CylinderGeometry(0.02, 0.02, b.w, 8).rotateZ(Math.PI / 2), sm, 0, y + 0.32, frontZ + 0.36);
+      });
     }
     world.add(g);
     buildings.push(g);
@@ -176,7 +263,9 @@ async function start() {
   };
   const cars = [car(0xFF5C6C, 2.32, 1), car(0x3D4BF2, 3.0, -1)];
 
-  /* ---------- sizing ---------- */
+  /* ---------- sizing: overview pose + one camera pose per building ---------- */
+  const V = THREE.Vector3;
+  let keys = [];
   const resize = () => {
     const w = stageEl.clientWidth, h = stageEl.clientHeight;
     if (!w || !h) return;
@@ -184,14 +273,23 @@ async function start() {
     camera.aspect = w / h;
     const far = camera.aspect < 0.8 ? 1.95 : camera.aspect < 1 ? 1.6 : camera.aspect < 1.3 ? 1.2 : 0.9;
     camera.fov = camera.aspect < 1 ? 30 : 26;
-    camera.position.set(8.4 * far, 8.6 * far, 15 * far);
-    camera.lookAt(camera.aspect < 1 ? 0 : camera.aspect < 1.3 ? 0.45 : 0.7, 0.9, 0.3);
     camera.updateProjectionMatrix();
+    const vf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2;
+    keys = [{ pos: new V(8.4 * far, 8.6 * far, 15 * far), look: new V(camera.aspect < 1 ? 0 : camera.aspect < 1.3 ? 0.45 : 0.7, 0.9, 0.3) }];
+    buildings.forEach((g, i) => {
+      const { w: bw, h: bh } = g.userData;
+      const look = new V(g.position.x, bh * 0.5 + 0.3, frontZ - 0.4);
+      const d = Math.max((bh + 2.4) / vf, (bw + 2.6) / (vf * camera.aspect), 7.5) * (camera.aspect < 1.3 ? 1.1 : 1.25);
+      const dir = new V(i % 2 ? -0.42 : 0.42, 0.34, 1).normalize();
+      keys.push({ pos: look.clone().addScaledVector(dir, d), look });
+    });
   };
   new ResizeObserver(resize).observe(stageEl);
   resize();
+  const camPos = keys[0].pos.clone();
+  const camLook = keys[0].look.clone();
 
-  /* ---------- pointer: tilt the street, lift the building under the cursor ---------- */
+  /* ---------- pointer: parallax, lift and label on hover, click opens the site ---------- */
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2(9, 9);
   let px = 0, py = 0, hovered = null;
@@ -202,19 +300,21 @@ async function start() {
     const hit = ray.intersectObjects(buildings, true)[0];
     let g = hit ? hit.object : null;
     while (g && !buildings.includes(g)) g = g.parent;
-    hovered = g;
-    canvas.style.cursor = g ? 'pointer' : '';
+    return g;
   };
   stageEl.addEventListener('pointermove', (e) => {
     const r = stageEl.getBoundingClientRect();
     px = ((e.clientX - r.left) / r.width) * 2 - 1;
     py = ((e.clientY - r.top) / r.height) * 2 - 1;
-    pick(e.clientX, e.clientY);
+    if (e.pointerType === 'mouse') { hovered = pick(e.clientX, e.clientY); canvas.style.cursor = hovered ? 'pointer' : ''; }
   });
   stageEl.addEventListener('pointerleave', () => { hovered = null; px = 0; py = 0; });
-  stageEl.addEventListener('pointerdown', (e) => pick(e.clientX, e.clientY));
+  stageEl.addEventListener('click', (e) => {
+    const g = pick(e.clientX, e.clientY);
+    if (g) goTo(g.userData.url);
+  });
 
-  const tmp = new THREE.Vector3();
+  const tmp = new V();
   const showLabel = () => {
     if (!hovered) { label.classList.remove('show'); return; }
     tmp.set(0, hovered.userData.h + 0.55, 0);
@@ -225,37 +325,59 @@ async function start() {
     label.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
     if (label.dataset.name !== hovered.userData.name) {
       label.dataset.name = hovered.userData.name;
-      label.innerHTML = `<strong>${hovered.userData.name}</strong><span>${hovered.userData.info}</span>`;
+      const own = hovered.userData.url.startsWith('#');
+      label.innerHTML = `<strong>${hovered.userData.name}</strong><span>${hovered.userData.info}</span><em>${own ? 'Tell me about it' : 'Click to open the site'} →</em>`;
     }
     label.classList.add('show');
   };
 
   // ?demo: buildings take turns lifting up, for screen recordings
+  let demoLift = null;
   if (new URLSearchParams(location.search).has('demo')) {
     let i = 0;
-    setTimeout(() => {
-      setInterval(() => { hovered = buildings[i++ % buildings.length]; }, 1700);
-    }, 1200);
+    setTimeout(() => { setInterval(() => { demoLift = buildings[i++ % buildings.length]; }, 1700); }, 1200);
   }
 
-  /* ---------- loop ---------- */
+  /* ---------- loop: frame-rate independent easing (damp), paused off-screen ---------- */
   let visible = true;
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0 }).observe(stageEl);
+  const { damp } = THREE.MathUtils;
+  const smooth = (f) => f * f * (3 - 2 * f);
+  const tgtPos = new V(), tgtLook = new V();
   const clock = new THREE.Clock();
   let t = 0;
   const tick = () => {
     const dt = Math.min(clock.getDelta(), 0.05);
     if (visible) {
       t += dt;
+      readProgress();
+      // where the camera should be: hold at each building, glide between them
+      const i0 = Math.min(Math.floor(progress), STOPS - 1);
+      const e = smooth(clamp01((progress - i0 - 0.2) / 0.6));
+      tgtPos.lerpVectors(keys[i0].pos, keys[i0 + 1].pos, e);
+      tgtLook.lerpVectors(keys[i0].look, keys[i0 + 1].look, e);
+      const inTour = clamp01(progress);
+      tgtPos.x += px * 0.5 * inTour;
+      tgtPos.y += -py * 0.3 * inTour;
+      const k = reduce ? 1 : 1 - Math.exp(-3.2 * dt);
+      camPos.lerp(tgtPos, k);
+      camLook.lerp(tgtLook, k);
+      camera.position.copy(camPos);
+      camera.lookAt(camLook);
+
       const sway = reduce ? 0 : Math.sin(t * 0.25) * 0.06;
-      world.rotation.y += ((-0.12 + sway + px * 0.22) - world.rotation.y) * 0.06;
-      world.rotation.x += ((py * 0.05) - world.rotation.x) * 0.06;
+      const rotY = (-0.12 + sway + px * 0.22) * (1 - inTour);
+      world.rotation.y = damp(world.rotation.y, rotY, 4, dt);
+      world.rotation.x = damp(world.rotation.x, py * 0.05 * (1 - inTour), 4, dt);
+
+      const active = progress < 0.5 ? null : buildings[Math.min(STOPS, Math.round(progress)) - 1];
       buildings.forEach((b) => {
-        const target = b === hovered ? 0.32 : 0;
-        b.userData.lift += (target - b.userData.lift) * 0.14;
+        const target = b === hovered || b === demoLift ? 0.32 : b === active ? 0.22 : 0;
+        b.userData.lift = damp(b.userData.lift, target, 9, dt);
         b.position.y = b.userData.lift;
       });
       if (!reduce) {
+        if (poleTex) poleTex.offset.y -= dt * 0.35;
         cars.forEach((c) => {
           c.position.x += c.userData.dir * c.userData.speed * dt;
           if (c.position.x > 6.3) c.position.x = -6.3;
