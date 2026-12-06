@@ -142,7 +142,7 @@ function start() {
 
   /* ---------- one video holds all six sites (3 × 2 grid) ---------- */
   const video = document.createElement('video');
-  video.src = '/assets/wall.mp4';
+  video.src = '/assets/wall.mp4?v=6';
   video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
   video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
   const vtex = new THREE.VideoTexture(video);
