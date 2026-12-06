@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заводной — часовая мастерская в Алматы, Панфилова, 98</title>
+<meta name="description" content="Часовая мастерская «Заводной» в Алматы: обслуживание механики за 7 дней с гарантией год, батарейка за 10 минут, проверка хода на хронокомпараторе бесплатно.">
+<meta name="theme-color" content="#0A1633">
+<meta property="og:title" content="Заводной — часовая мастерская в Алматы">
+<meta property="og:description" content="Остановились часы? Заведём. Проверка хода бесплатно, при вас.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1779363290395-eba75e939f1c?w=1200&h=630&fit=crop&q=70&auto=format">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#heart" aria-label="Заводной"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 6v10l6 4"/></svg><span>Заводной</span></a>
+  <nav class="nav">
+    <a href="#beat" data-i="n1">Механизм</a>
+    <a href="#apart" data-i="n2">Разбор</a>
+    <a href="#loupe" data-i="n3">Под лупой</a>
+    <a href="#price" data-i="n4">Цены</a>
+    <a href="#visit" data-i="n5">Адрес</a>
+  </nav>
+  <div class="top-r">
+    <div class="lang" role="group" aria-label="Язык"><button type="button" data-lang="ru" class="on">RU</button><button type="button" data-lang="en">EN</button></div>
+    <a class="btn btn-line btn-sm" href="#book" data-i="b-book">Записаться</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Hero: the watch, then the camera dives into the movement -->
+<section class="hero" id="heart">
+  <div class="hs">
+    <div class="h-ph" id="hPh"><img id="hImg" alt="" data-u="photo-1779363290395-eba75e939f1c" data-w="1400" fetchpriority="high"></div>
+    <div class="h-mac" id="hMac"><img alt="" data-u="photo-1694023769753-ab40f6aeb52a" data-w="2000"></div>
+    <div class="h-shade" id="hShade"></div>
+
+    <div class="h-copy" id="hCopy">
+      <p class="h-loc" data-i="h-loc">Часовая мастерская на&nbsp;Панфилова,&nbsp;98, Алматы</p>
+      <h1 class="mark" aria-label="Заводной"><span>Заводной</span></h1>
+      <p class="h-say" data-i="h-say">Остановились часы? Заведём.</p>
+      <p class="h-lead" data-i="h-lead">Обслуживаем механику, меняем батарейку за&nbsp;10&nbsp;минут и&nbsp;проверяем ход при вас. Проверка бесплатная.</p>
+      <div class="h-btns">
+        <a class="btn btn-ruby" href="#book" data-i="b-check">Проверить ход бесплатно</a>
+        <a class="btn btn-line" href="#price" data-i="b-price">Цены</a>
+      </div>
+    </div>
+
+    <div class="h-beat" id="beat">
+      <h2 class="h2" data-i="beat-t">Шесть ударов в&nbsp;секунду</h2>
+      <p data-i="beat-p">Так бьётся баланс обычных механических часов. Ставим их на&nbsp;хронокомпаратор и&nbsp;за&nbsp;минуту видим, сколько секунд они теряют за&nbsp;сутки.</p>
+      <div class="tg">
+        <canvas id="tg" aria-hidden="true"></canvas>
+        <dl>
+          <div><dt data-i="tg-1">Ход</dt><dd id="tgRate">+4 с/сут</dd></div>
+          <div><dt data-i="tg-2">Амплитуда</dt><dd id="tgAmp">286°</dd></div>
+          <div><dt data-i="tg-3">Ошибка удара</dt><dd id="tgErr">0,2 мс</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Exploded watch -->
+<section class="apart" id="apart">
+  <div class="as">
+    <div class="num" aria-hidden="true"><span class="n1">01</span><span class="n2">02</span></div>
+    <div class="a-copy a1">
+      <h2 class="h2" data-i="a1-t">Разбираем до&nbsp;последнего винта</h2>
+      <p data-i="a1-p">В&nbsp;механике около 130&nbsp;деталей. Каждую моем в&nbsp;ультразвуке, изношенные меняем, а&nbsp;смазываем пятью разными маслами: у&nbsp;каждого узла своё.</p>
+    </div>
+    <div class="a-copy a2">
+      <h2 class="h2" data-i="a2-t">Собираем винт за&nbsp;винтом</h2>
+      <p data-i="a2-p">Проверяем ход в&nbsp;шести положениях и&nbsp;герметичность. Через 7&nbsp;дней отдаём часы с&nbsp;гарантией на&nbsp;год.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="stack" id="stack">
+        <div class="disc"><img alt="" data-u="photo-1779363290395-eba75e939f1c" data-c=".5,.47,1.2"></div>
+        <div class="disc"><img alt="" data-u="photo-1788125856699-ddd59e4f24c6" data-c=".5,.3,1.6"></div>
+        <div class="disc"><img alt="" data-u="photo-1763226015334-9a2d3fb11ea5" data-c=".5,.5,1"></div>
+        <div class="disc"><img alt="" data-u="photo-1790699745880-36b39ef57101" data-c=".5,.5,1.2"></div>
+      </div>
+    </div>
+    <ul class="a-lbls" id="lbls">
+      <li><b data-i="l1">Стекло и&nbsp;безель</b><span data-i="l1s">полируем царапины</span></li>
+      <li><b data-i="l2">Механизм</b><span data-i="l2s">130&nbsp;деталей, моем каждую</span></li>
+      <li><b data-i="l3">Ротор</b><span data-i="l3s">заводит часы от&nbsp;руки</span></li>
+      <li><b data-i="l4">Задняя крышка</b><span data-i="l4s">новые прокладки, держит воду</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. Under the loupe: horizontal macro gallery -->
+<section class="loupe" id="loupe">
+  <div class="ls">
+    <div class="track" id="track">
+      <div class="l-intro">
+        <h2 class="h2" data-i="lp-t">Под&nbsp;лупой</h2>
+        <p data-i="lp-p">Вот что мы видим, когда открываем крышку. И&nbsp;что с&nbsp;этим делаем.</p>
+      </div>
+      <figure class="card"><img alt="" loading="lazy" data-u="photo-1763226015334-9a2d3fb11ea5" data-w="1400">
+        <figcaption><h3 data-i="c1-t">Женевские волны</h3><p data-i="c1-p">Узор на&nbsp;роторе наносят на&nbsp;заводе. Чистим так, чтобы он остался как был, без&nbsp;полировки поверх.</p></figcaption></figure>
+      <figure class="card"><img alt="" loading="lazy" data-u="photo-1694023769753-ab40f6aeb52a" data-w="1400">
+        <figcaption><h3 data-i="c2-t">Рубины в&nbsp;опорах</h3><p data-i="c2-p">Камни не&nbsp;стираются, но&nbsp;собирают старое масло. Из-за&nbsp;него часы и&nbsp;начинают отставать.</p></figcaption></figure>
+      <figure class="card"><img alt="" loading="lazy" data-u="photo-1633451238208-11c8e6c1fed4" data-w="1400">
+        <figcaption><h3 data-i="c3-t">Колёса</h3><p data-i="c3-p">Смотрим каждый зуб под&nbsp;десятикратной лупой. Один погнутый зуб даёт минуту в&nbsp;сутки.</p></figcaption></figure>
+      <figure class="card"><img alt="" loading="lazy" data-u="photo-1788125856697-04067c752525" data-w="1400">
+        <figcaption><h3 data-i="c4-t">Мастер Арман</h3><p data-i="c4-p">За&nbsp;верстаком с&nbsp;2004 года. Швейцарские, японские и&nbsp;дедушкин «Полёт»: советскую механику тоже берём.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Price list as a spec sheet -->
+<section class="price" id="price">
+  <figure class="p-ph"><img alt="" loading="lazy" data-u="photo-1788125856699-ddd59e4f24c6" data-w="1200"></figure>
+  <div class="p-sheet">
+    <h2 class="h2" data-i="p-t">Прейскурант</h2>
+    <p class="p-sub" data-i="p-sub">Цену за&nbsp;обслуживание называем после проверки, до&nbsp;того как вскроем корпус. Без&nbsp;вашего «да» не&nbsp;начинаем.</p>
+    <table class="p-tab">
+      <thead><tr><th data-i="p-h1">Работа</th><th data-i="p-h2">Срок</th><th data-i="p-h3">Цена</th></tr></thead>
+      <tbody>
+        <tr><td data-i="p1">Проверка хода на&nbsp;хронокомпараторе</td><td data-i="p1t">5&nbsp;минут</td><td class="ruby" data-i="p1p">бесплатно</td></tr>
+        <tr><td data-i="p2">Замена батарейки</td><td data-i="p2t">10&nbsp;минут</td><td data-i="p2p">3&nbsp;000&nbsp;₸</td></tr>
+        <tr><td data-i="p3">Обслуживание механики</td><td data-i="p3t">7&nbsp;дней</td><td data-i="p3p">от&nbsp;35&nbsp;000&nbsp;₸</td></tr>
+        <tr><td data-i="p4">Регулировка точности</td><td data-i="p4t">1&nbsp;день</td><td data-i="p4p">8&nbsp;000&nbsp;₸</td></tr>
+        <tr><td data-i="p5">Сапфировое стекло</td><td data-i="p5t">2&nbsp;дня</td><td data-i="p5p">от&nbsp;18&nbsp;000&nbsp;₸</td></tr>
+        <tr><td data-i="p6">Полировка корпуса и&nbsp;браслета</td><td data-i="p6t">3&nbsp;дня</td><td data-i="p6p">от&nbsp;15&nbsp;000&nbsp;₸</td></tr>
+        <tr><td data-i="p7">Кожаный ремешок</td><td data-i="p7t">при вас</td><td data-i="p7p">от&nbsp;9&nbsp;000&nbsp;₸</td></tr>
+      </tbody>
+    </table>
+    <p class="p-note" data-i="p-note">Обслуживание можно оплатить через Kaspi Red на&nbsp;3&nbsp;месяца без&nbsp;переплаты. Гарантия на&nbsp;работу 12&nbsp;месяцев.</p>
+    <a class="btn btn-ruby" href="#book" data-i="b-check2">Записаться на&nbsp;проверку</a>
+  </div>
+</section>
+
+<!-- 5. Reviews -->
+<section class="voices" id="voices">
+  <p class="v-score"><b id="vNum">4,9</b> <span data-i="v-src">в&nbsp;2ГИС, 318&nbsp;отзывов</span></p>
+  <blockquote class="v-big"><p data-i="v1">Отдал отцовский «Полёт», который не&nbsp;ходил с&nbsp;девяностых. Через неделю забрал: тикает и&nbsp;отстаёт на&nbsp;восемь секунд в&nbsp;сутки.</p><cite data-i="v1a">Ерлан, «Полёт» 1984&nbsp;года</cite></blockquote>
+  <div class="v-row">
+    <blockquote><p data-i="v2">Батарейку поменяли, пока я&nbsp;пила кофе напротив. Ещё и&nbsp;браслет подогнали, денег за&nbsp;это не&nbsp;взяли.</p><cite data-i="v2a">Динара, Tissot</cite></blockquote>
+    <blockquote><p data-i="v3">Сразу показали на&nbsp;экране, что часы теряют сорок секунд в&nbsp;день. Без&nbsp;этого графика я&nbsp;бы не&nbsp;поверил.</p><cite data-i="v3a">Максим, Seiko 5</cite></blockquote>
+  </div>
+</section>
+
+<!-- 6. Booking + address -->
+<section class="book" id="book">
+  <img class="b-bg" alt="" loading="lazy" data-u="photo-1606666877726-4fc01ca8d331" data-w="2000">
+  <div class="b-in">
+    <div class="b-copy" id="visit">
+      <h2 class="h2" data-i="b-t">Заведите их снова</h2>
+      <p data-i="b-p">Принесите часы или оставьте номер. Перезвоним, спросим модель и&nbsp;назовём цену ещё до&nbsp;визита.</p>
+      <dl class="b-facts">
+        <div><dt data-i="f-a">Адрес</dt><dd data-i="f-av">Алматы, Панфилова,&nbsp;98, вход со&nbsp;двора</dd></div>
+        <div><dt data-i="f-h">Часы работы</dt><dd><span data-i="f-hv">Пн–сб 10:00–19:00, вс выходной</span><br><span class="st" id="st"></span></dd></div>
+      </dl>
+      <div class="b-links">
+        <a class="btn btn-line" href="https://2gis.kz/almaty/search/%D0%9F%D0%B0%D0%BD%D1%84%D0%B8%D0%BB%D0%BE%D0%B2%D0%B0%2098" target="_blank" rel="noopener" data-i="f-2gis">Открыть в&nbsp;2ГИС</a>
+        <a class="btn btn-line" href="https://yandex.kz/maps/?text=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D0%9F%D0%B0%D0%BD%D1%84%D0%B8%D0%BB%D0%BE%D0%B2%D0%B0%2098" target="_blank" rel="noopener" data-i="f-ya">Яндекс Карты</a>
+      </div>
+    </div>
+
+    <form class="b-form" id="bf" novalidate>
+      <h3 data-i="bf-t">Запись на&nbsp;проверку</h3>
+      <p class="bf-l" data-i="bf-q">Что с&nbsp;часами?</p>
+      <div class="chips" id="probs">
+        <button type="button" class="chip on" data-v="stop" data-i="q1">Остановились</button>
+        <button type="button" class="chip" data-v="rate" data-i="q2">Спешат или отстают</button>
+        <button type="button" class="chip" data-v="bat" data-i="q3">Нужна батарейка</button>
+        <button type="button" class="chip" data-v="glass" data-i="q4">Разбито стекло</button>
+        <button type="button" class="chip" data-v="pol" data-i="q5">Хочу полировку</button>
+      </div>
+      <label class="fld"><span data-i="bf-n">Имя</span><input name="n" autocomplete="given-name"></label>
+      <label class="fld"><span data-i="bf-p">Телефон</span><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7__) ___-__-__"></label>
+      <label class="fld"><span data-i="bf-m">Марка часов, если помните</span><input name="m" data-i-ph="bf-m-ph" placeholder="Например, Seiko 5 или «Восток»"></label>
+      <label class="chk"><input type="checkbox" name="a"><span data-i="bf-a">Согласен на&nbsp;обработку персональных данных</span></label>
+      <p class="err" id="bfErr" role="alert"></p>
+      <button class="btn btn-ruby btn-wide" type="submit" data-i="bf-b">Записаться на&nbsp;проверку</button>
+      <div class="bf-ok" id="bfOk" hidden></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p data-i="ft-a">«Заводной», часовая мастерская. Алматы, Панфилова,&nbsp;98</p>
+  <p class="made" data-i="ft-made">Создатель — <a href="https://token1267.github.io/">Tolybay</a></p>
+</footer>
+
+<!-- live readout: Almaty time and the power reserve that runs down as you scroll -->
+<div class="hud" aria-hidden="true">
+  <div class="hud-t"><span data-i="hud-c">Алматы</span><b id="hudTime">--:--:--</b></div>
+  <div class="hud-r"><span data-i="hud-r">Запас хода</span><b id="hudRes">42 ч</b><i><u id="hudBar"></u></i></div>
+</div>
+<div class="mbar">
+  <div class="mb-t"><span data-i="hud-c">Алматы</span><b id="mbTime">--:--</b></div>
+  <a class="btn btn-ruby" href="#book" data-i="b-book">Записаться</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
