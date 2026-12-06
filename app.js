@@ -16,7 +16,7 @@ const indexEl = document.querySelector('.index');
 const indexBtns = [...indexEl.querySelectorAll('button')];
 const cue = document.getElementById('cue');
 
-const N = projs.length;            // 5 projects
+const N = projs.length;            // 6 projects
 const P0 = 0.3, PSTEP = 0.09;      // project phase: 0.30 … 0.84 of the story
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (x) => x * x * (3 - 2 * x);
@@ -140,7 +140,7 @@ function start() {
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-  /* ---------- one video holds all five sites (3 × 2 grid, last cell empty) ---------- */
+  /* ---------- one video holds all six sites (3 × 2 grid) ---------- */
   const video = document.createElement('video');
   video.src = '/assets/wall.mp4';
   video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
