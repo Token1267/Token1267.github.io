@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Барбарис — барбершоп в Алматы, запись онлайн за минуту</title>
+<meta name="description" content="Барбершоп «Барбарис» на Жибек Жолы, 64 в Алматы: цены на стрижки, мастера, запись онлайн за минуту с предоплатой через Kaspi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0E10">
+<meta property="og:title" content="Барбарис — барбершоп в Алматы">
+<meta property="og:description" content="Запись онлайн за минуту, пока мастер стрижёт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E10'/%3E%3Cpath d='M11 4h10v24H11z' fill='%23F8F6F2'/%3E%3Cpath d='M11 8l10-4v6l-10 4zM11 20l10-4v6l-10 4z' fill='%23E3342B'/%3E%3Cpath d='M11 14l10-4v6l-10 4z' fill='%232B3BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }</script>
+</head>
+<body class="owner">
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Барбарис">
+    <span class="logo-pole" aria-hidden="true"></span>барбарис
+  </a>
+  <nav class="nav">
+    <a href="#prices" data-i="n-prices">Цены</a>
+    <a href="#barbers" data-i="n-barbers">Мастера</a>
+    <a href="#backs" data-i="n-works">Работы</a>
+    <a href="#where" data-i="n-where">Адрес</a>
+  </nav>
+  <div class="top-r">
+    <button class="own-t" id="ownT" type="button" aria-pressed="true"><i></i><span class="own-l" data-i="own-t">Глазами владельца</span><span class="own-s" data-i="own-s">Владельцу</span></button>
+    <div class="lang" role="group" aria-label="Язык">
+      <button type="button" data-lang="ru" class="on">RU</button><button type="button" data-lang="en">EN</button>
+    </div>
+    <button class="btn btn-red btn-sm js-book" type="button" data-i="b-book">Записаться</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="pole" aria-hidden="true"></canvas>
+  <div class="pole-css" aria-hidden="true"><i></i></div>
+  <p class="eyebrow hero-eye" data-i="h-eye">Барбершоп · Алматы, Жибек Жолы, 64</p>
+  <h1 class="mark" aria-label="Барбарис">
+    <span class="m1" aria-hidden="true">бар</span>
+    <span class="m2" aria-hidden="true">барис</span>
+  </h1>
+  <p class="own own-hero" data-i="o-hero">Сайт записывает клиентов, пока вы стрижёте. Телефон можно не брать.</p>
+  <div class="hero-foot">
+    <div>
+      <p class="hero-lead" data-i="h-lead">Вы выбираете стрижку и мастера. Остальное — наша работа.</p>
+      <p class="hero-note" data-i="h-note">Назвались в честь леденцов из детства: красные, полосатые, и одного всегда мало. С хорошей стрижкой так же.</p>
+    </div>
+    <div class="hero-act">
+      <p class="live"><i></i><span data-i="h-next">Ближайшее окно</span> <b class="js-next">сегодня в 14:40</b></p>
+      <div class="row">
+        <button class="btn btn-red js-book" type="button" data-i="b-book-min">Записаться за минуту</button>
+        <a class="btn btn-ghost" href="#prices" data-i="b-prices">Цены</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripes" aria-hidden="true"></div>
+
+<!-- PRICES -->
+<section class="sec prices" id="prices">
+  <div class="sec-head">
+    <h2 class="t"><span class="ln"><span data-i="p-t1">Цена видна</span></span><span class="ln"><b data-i="p-t2">до кресла.</b></span></h2>
+    <p class="own" data-i="o-prices">Цены на виду — меньше «сколько стоит?» в директе.</p>
+  </div>
+  <div class="prices-grid">
+    <div class="big-price" aria-hidden="true">
+      <span class="bp-num" id="bpNum">7 000</span><span class="bp-cur">₸</span>
+      <span class="bp-name" id="bpName">Полубокс</span>
+    </div>
+    <div>
+      <p class="sub" data-i="p-sub">Без «от» и «уточняйте у мастера». Сколько написано, столько и платите.</p>
+      <ul class="plist" id="plist"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- NIGHT -->
+<section class="sec night" id="night">
+  <div class="night-grid">
+    <div>
+      <h2 class="t"><span class="ln"><span data-i="nt-t1">Запись в 00:40.</span></span><span class="ln"><b data-i="nt-t2">Кресло в 14:00.</b></span></h2>
+      <p class="night-big" data-i="nt-big">Никто не должен писать барберу в полночь, чтобы попасть к нему завтра.</p>
+      <p class="sub" data-i="nt-sub">Предоплата 2 000 ₸ через Kaspi засчитывается в стрижку. Отменить или перенести можно бесплатно за 3 часа до записи.</p>
+      <p class="own" data-i="o-night">Ночные записи приходят сами. Предоплата 2 000 ₸ отсекает тех, кто не придёт.</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-clock">00:40</div>
+      <div class="ph-date" data-i="nt-date">суббота, 13 декабря</div>
+      <div class="ph-note">
+        <div class="ph-app"><span class="logo-pole"></span>БАРБАРИС <em data-i="nt-now">сейчас</em></div>
+        <b data-i="nt-n1">Запись подтверждена</b>
+        <span data-i="nt-n2">Сб, 14:00 · Фейд · Тимур</span>
+        <span class="ph-paid" data-i="nt-n3">Предоплата 2 000 ₸ · Kaspi ✓</span>
+      </div>
+      <div class="ph-note ph-note2">
+        <div class="ph-app"><span class="logo-pole"></span>БАРБАРИС <em data-i="nt-later">за 2 часа</em></div>
+        <span data-i="nt-n4">Ждём вас в 14:00. Вход со двора, второй подъезд.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARBERS -->
+<section class="sec barbers" id="barbers">
+  <div class="sec-head">
+    <h2 class="t"><span class="ln"><span data-i="br-t1">Мастера.</span></span><span class="ln"><b data-i="br-t2">Выбираете сами.</b></span></h2>
+    <p class="own" data-i="o-barbers">У каждого мастера своё расписание и свои постоянные клиенты.</p>
+  </div>
+  <div class="bcards" id="bcards"></div>
+</section>
+
+<!-- BACKS -->
+<section class="sec backs" id="backs">
+  <div class="backs-pin">
+    <div class="sec-head">
+      <h2 class="t"><span class="ln"><span data-i="bk-t1">Сначала затылок,</span></span><span class="ln"><b data-i="bk-t2">потом кресло.</b></span></h2>
+      <p class="own" data-i="o-backs">Фото работ продают стрижку ещё до того, как клиент сел в кресло.</p>
+    </div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="sec shop" id="shop">
+  <div class="sec-head">
+    <h2 class="t"><span class="ln"><span data-i="sh-t1">Уход на полке,</span></span><span class="ln"><b data-i="sh-t2">сертификат в подарок.</b></span></h2>
+    <p class="own" data-i="o-shop">Ещё один чек без кресла: уход и сертификаты к 23 февраля.</p>
+  </div>
+  <p class="sub" data-i="sh-sub">Чем мастер укладывал вас, то и стоит на полке у кассы.</p>
+  <div class="shop-grid">
+    <div class="prods" id="prods"></div>
+    <div class="cert">
+      <div class="cert-band" aria-hidden="true"></div>
+      <p class="cert-k" data-i="sh-ck">Сертификат</p>
+      <p class="cert-sum">10 000 ₸</p>
+      <p class="cert-d" data-i="sh-cd">На 23 февраля, на день рождения или просто так. Электронный — придёт в WhatsApp за минуту.</p>
+      <button class="btn btn-ink js-demo" type="button" data-demo="cert" data-i="sh-cb">Подарить сертификат</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec reviews" id="reviews">
+  <div class="rev-top">
+    <div class="rating">
+      <span class="rate-num" id="rateNum">4,9</span>
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <span class="rate-src" data-i="rv-src">в 2ГИС · 612 оценок</span>
+    </div>
+    <div>
+      <h2 class="t"><span class="ln"><span data-i="rv-t1">Отзывы</span></span><span class="ln"><b data-i="rv-t2">продают за нас.</b></span></h2>
+      <p class="own" data-i="o-reviews">Лучшие отзывы из 2ГИС — прямо на сайте, рядом с кнопкой записи.</p>
+    </div>
+  </div>
+  <div class="rev-grid">
+    <figure class="rev"><blockquote data-i="rv1">Пришёл с фото из Pinterest и ушёл с этим же фото на голове. Тимур, спасибо.</blockquote><figcaption><b data-i="rv1a">Ерлан</b> · <span data-i="rv1b">фейд, 2 недели назад</span></figcaption></figure>
+    <figure class="rev"><blockquote data-i="rv2">Записался в час ночи после смены, в 11 утра уже сидел в кресле. Ни одного звонка.</blockquote><figcaption><b data-i="rv2a">Руслан</b> · <span data-i="rv2b">полубокс, месяц назад</span></figcaption></figure>
+    <figure class="rev"><blockquote data-i="rv3">Сына стригут спокойно, дают планшет с мультиками, никто не торопит. Теперь ходим вдвоём.</blockquote><figcaption><b data-i="rv3a">Айгерим</b> · <span data-i="rv3b">детская стрижка</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- WHERE -->
+<section class="sec where" id="where">
+  <div class="where-grid">
+    <div>
+      <h2 class="t"><span class="ln"><span data-i="wh-t1">Жибек Жолы, 64.</span></span><span class="ln"><b data-i="wh-t2">Вход со двора.</b></span></h2>
+      <p class="own" data-i="o-where">Адрес и часы совпадают с 2ГИС и Яндекс Картами — клиент не заблудится.</p>
+      <p class="status"><i></i><span id="status">Сейчас открыто · до 22:00</span></p>
+      <dl class="facts">
+        <dt data-i="wh-h">Часы</dt><dd data-i="wh-hv">Каждый день 10:00–22:00</dd>
+        <dt data-i="wh-m">Как дойти</dt><dd data-i="wh-mv">3 минуты пешком от метро «Жибек Жолы»</dd>
+        <dt data-i="wh-p">Машина</dt><dd data-i="wh-pv">Парковка во дворе</dd>
+      </dl>
+      <div class="row">
+        <a class="btn btn-ink" href="https://2gis.kz/almaty/search/%D0%96%D0%B8%D0%B1%D0%B5%D0%BA%20%D0%96%D0%BE%D0%BB%D1%8B%2064" target="_blank" rel="noopener" data-i="wh-2gis">Открыть в 2ГИС</a>
+        <a class="btn btn-ghost-ink" href="https://yandex.kz/maps/?text=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%20%D0%96%D0%B8%D0%B1%D0%B5%D0%BA%20%D0%96%D0%BE%D0%BB%D1%8B%2064" target="_blank" rel="noopener" data-i="wh-ya">Яндекс Карты</a>
+      </div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 600 520" aria-hidden="true">
+        <rect width="600" height="520" fill="#E6E1D8"/>
+        <g stroke="#F8F6F2" stroke-width="22" fill="none" stroke-linecap="square">
+          <path d="M0 150H600M0 330H600M0 470H600M120 0V520M300 0V520M470 0V520"/>
+        </g>
+        <g stroke="#F8F6F2" stroke-width="8" fill="none"><path d="M0 240H600M210 0V520M390 0V520M540 0V520"/></g>
+        <path d="M-10 60 C 140 90, 220 20, 380 70 S 560 40, 620 80" stroke="#BFD0E8" stroke-width="18" fill="none"/>
+        <text x="132" y="140" class="mt" data-i="wh-street">ЖИБЕК ЖОЛЫ</text>
+        <text x="312" y="320" class="mt">ПАНФИЛОВА</text>
+        <circle cx="120" cy="150" r="16" fill="#2B3BFF"/><text x="113" y="156" fill="#fff" font-size="16" font-weight="700" font-family="Onest">M</text>
+        <path class="route" d="M136 150 H 290 V 232 H 330" stroke="#E3342B" stroke-width="6" fill="none" stroke-dasharray="10 10" stroke-linecap="round"/>
+        <g class="pin" transform="translate(338 232)">
+          <circle r="34" fill="#E3342B" opacity=".18" class="pulse"/>
+          <circle r="14" fill="#E3342B" stroke="#fff" stroke-width="5"/>
+        </g>
+      </svg>
+      <img class="map-photo" loading="lazy" alt="" data-u="photo-1781768526571-ef9c333279c7" data-w="520">
+      <p class="map-cap" data-i="wh-cap">Ворота с полосатым столбом — заходите во двор</p>
+    </div>
+  </div>
+  <div class="rent"><span class="stripes stripes-thin" aria-hidden="true"></span><span class="rent-t" data-i="wh-rent">Ищем мастера: кресло в аренду, 120 000 ₸ в месяц. Спросите у администратора.</span></div>
+</section>
+
+<!-- CTA -->
+<section class="sec cta" id="book">
+  <h2 class="t t-xl"><span class="ln"><span data-i="c-t1">Запись —</span></span><span class="ln"><b data-i="c-t2">меньше минуты.</b></span></h2>
+  <ol class="steps">
+    <li data-i="c-s1">Услуга</li><li data-i="c-s2">Мастер</li><li data-i="c-s3">Время</li><li data-i="c-s4">Kaspi 2 000 ₸</li>
+  </ol>
+  <button class="btn btn-red btn-xl js-book" type="button" data-i="c-b">Выбрать время</button>
+  <p class="own" data-i="o-cta">Нравится? Такой же сайт для вашего барбершопа: <a href="https://token1267.github.io/">token1267.github.io</a></p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-mark">бар<b>барис</b></div>
+    <div>
+      <p><button type="button" class="flink js-book" data-i="f-book">Записаться онлайн</button> · <a href="https://2gis.kz/almaty/search/%D0%96%D0%B8%D0%B1%D0%B5%D0%BA%20%D0%96%D0%BE%D0%BB%D1%8B%2064" target="_blank" rel="noopener" data-i="f-2gis">2ГИС</a></p>
+      <p data-i="f-addr">Алматы, Жибек Жолы, 64 · каждый день 10:00–22:00</p>
+    </div>
+  </div>
+  <p class="demo-note" data-i="f-demo">Создатель — <a href="https://token1267.github.io/">Tolybay</a></p>
+</footer>
+
+<!-- mobile bar -->
+<div class="mbar">
+  <button class="btn btn-red js-book" type="button" data-i="b-book">Записаться</button>
+  <button class="mb-ic js-demo" type="button" data-demo="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></button>
+  <button class="mb-ic js-demo" type="button" data-demo="call" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></button>
+</div>
+
+<!-- booking drawer -->
+<div class="bk" id="bk" aria-hidden="true">
+  <div class="bk-scrim" data-close></div>
+  <aside class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bkTitle" data-lenis-prevent>
+    <div class="bk-head">
+      <button class="bk-back" type="button" id="bkBack" aria-label="Назад">←</button>
+      <p class="bk-title" id="bkTitle"></p>
+      <button class="bk-x" type="button" data-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="bk-prog"><i></i><i></i><i></i><i></i></div>
+    <div class="bk-body" id="bkBody"></div>
+    <div class="bk-foot">
+      <p class="bk-sum" id="bkSum"></p>
+      <button class="btn btn-red" type="button" id="bkNext"></button>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
+<script type="module" src="pole.js"></script>
+</body>
+</html>
