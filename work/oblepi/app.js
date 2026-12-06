@@ -230,9 +230,9 @@ function frostScene() {
 const shelf = $('#shelf');
 function closedJar() {
   // собираем закрытую банку из тех же кусков фото: банка + крышка сверху
-  const s = 1.1, W = 360 * s, H = 300 * s, c = document.createElement('canvas');
+  const s = 1.1, W = 400 * s, H = 300 * s, c = document.createElement('canvas');
   c.width = W; c.height = H;
-  const x = c.getContext('2d'), ox = 655 - 180, oy = 643 - 280;
+  const x = c.getContext('2d'), ox = 655 - 200, oy = 643 - 280;
   const bk = P.body.canvas, lk = P.lid.canvas;
   x.drawImage(bk, (P.body.x - ox) * s, (P.body.y - oy) * s, P.body.w * s, P.body.h * s);
   x.save();
