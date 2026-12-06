@@ -299,7 +299,7 @@ a { color: inherit; }
     <div><h3>Как</h3><p>Приходите к своему времени.<br>Опоздали на 15 минут — перенесём без штрафа.</p></div>
   </div>
   <p class="big display" aria-hidden="true">Шаш</p>
-  <div class="legal"><span>Демо-сайт от <a href="https://token1267.github.io/">Tolybay</a>. Барбершоп, мастера и цены выдуманы.</span><span>Фото: <a href="credits.html">Wikimedia Commons</a> · 3D-кресло: Poly Haven (CC0)</span></div>
+  <div class="legal"><span>Создатель — <a href="https://token1267.github.io/">Tolybay</a></span><span>Фото: <a href="credits.html">Wikimedia Commons</a>, Unsplash · 3D-кресло: Poly Haven (CC0)</span></div>
 </footer>
 
 <div class="bar" data-bar><a class="btn" href="#book">Записаться</a></div>
@@ -433,7 +433,7 @@ ScrollTrigger.create({ trigger: '.hero', start: 'bottom top', endTrigger: '#book
       err.hidden = !bad; i.setAttribute('aria-invalid', String(bad)); if (bad) first = first || i; }
     if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); first.focus({ preventScroll: true }); return; }
     done.hidden = false;
-    done.textContent = 'Вы записаны к мастеру ' + barber + ' на завтра, ' + time + ':00. Подтверждение придёт в WhatsApp на +7 ' + phone.value + '. (Демо: на настоящем сайте запись уйдёт мастеру.)';
+    done.textContent = 'Вы записаны к мастеру ' + barber + ' на завтра, ' + time + ':00. Подтверждение придёт в WhatsApp на +7 ' + phone.value + '.';
     done.scrollIntoView({ block: 'center', behavior: 'smooth' }); done.focus({ preventScroll: true });
   });
 })();
