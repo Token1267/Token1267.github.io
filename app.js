@@ -16,7 +16,7 @@ const indexEl = document.querySelector('.index');
 const indexBtns = [...indexEl.querySelectorAll('button')];
 const cue = document.getElementById('cue');
 
-const N = projs.length;            // 6 projects
+const N = projs.length;            // 5 projects
 const P0 = 0.3, PSTEP = 0.09;      // project phase: 0.30 … 0.84 of the story
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (x) => x * x * (3 - 2 * x);
@@ -74,6 +74,52 @@ function readProgress() {
   cue.classList.toggle('on', p < 0.03);
 }
 
+/* ---------- a black silhouette from a backlit photo ----------
+   The man stands against a bright sunset sky. Dark pixels become the figure,
+   a morphological opening drops the thin horizon line, and a flood fill from
+   his back keeps only him. Soft edges stay soft. */
+const SIL = {
+  src: 'https://images.unsplash.com/photo-1554311884-415bfda22b47?w=900&q=80&auto=format',
+  crop: [330, 250, 590, 905], split: 398, top: [60, 115], bot: [22, 60], open: 3, seed: [130, 200],
+  clear: [[0, 392, 58, 430], [222, 392, 260, 430], [0, 590, 42, 655]],
+};
+function makeSilhouette(img, cfg) {
+  const [x0, y0, x1, y1] = cfg.crop, W = x1 - x0, H = y1 - y0;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, x0, y0, W, H, 0, 0, W, H);
+  const id = x.getImageData(0, 0, W, H), d = id.data, A = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) {
+    const L = 0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2];
+    const [lo, hi] = i / W < cfg.split ? cfg.top : cfg.bot;
+    A[i] = Math.min(1, Math.max(0, (hi - L) / (hi - lo)));
+  }
+  const B = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) B[i] = A[i] > 0.5;
+  for (const [a, b, e, f] of cfg.clear) for (let y = b; y < f; y++) for (let xx = a; xx < e; xx++) { B[y * W + xx] = 0; A[y * W + xx] = 0; }
+  const morph = (src, r, and) => {
+    const tmp = new Uint8Array(W * H), out = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
+      let v = and; for (let k = -r; k <= r; k++) { const q = src[y * W + Math.min(W - 1, Math.max(0, xx + k))]; v = and ? v & q : v | q; } tmp[y * W + xx] = v;
+    }
+    for (let xx = 0; xx < W; xx++) for (let y = 0; y < H; y++) {
+      let v = and; for (let k = -r; k <= r; k++) { const q = tmp[Math.min(H - 1, Math.max(0, y + k)) * W + xx]; v = and ? v & q : v | q; } out[y * W + xx] = v;
+    }
+    return out;
+  };
+  const O = morph(morph(B, cfg.open, 1), cfg.open, 0);
+  const K = new Uint8Array(W * H), st = [cfg.seed[1] * W + cfg.seed[0]];
+  while (st.length) {
+    const i = st.pop(); if (K[i] || !O[i]) continue; K[i] = 1;
+    const xx = i % W;
+    if (xx > 0) st.push(i - 1); if (xx < W - 1) st.push(i + 1); if (i >= W) st.push(i - W); if (i < W * (H - 1)) st.push(i + W);
+  }
+  const G = morph(K, 2, 0);
+  for (let i = 0; i < W * H; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = 0; d[i * 4 + 3] = G[i] ? Math.round(A[i] * 255) : 0; }
+  x.putImageData(id, 0, 0);
+  return c;
+}
+
 if (!webgl) {
   document.documentElement.classList.add('no-webgl');
 } else {
@@ -94,7 +140,7 @@ function start() {
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-  /* ---------- one video holds all six sites (3 × 2 grid) ---------- */
+  /* ---------- one video holds all five sites (3 × 2 grid, last cell empty) ---------- */
   const video = document.createElement('video');
   video.src = '/assets/wall.mp4';
   video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
@@ -201,22 +247,26 @@ function start() {
   blob.rotation.x = -Math.PI / 2; blob.position.y = 0.01;
   scene.add(blob);
 
-  /* ---------- the man in the middle (a silhouette, back to us) ---------- */
-  const figMat = new THREE.MeshStandardMaterial({ color: 0x050407, roughness: 0.62, metalness: 0.05 });
+  /* ---------- the man in the middle: a real backlit photo cut to a black silhouette ---------- */
+  const FH = 1.84;                                   // his height in the scene
+  const silMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0, depthWrite: false, fog: false });
+  const man = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), silMat);
+  man.scale.set(0.001, FH, 1);
   const figure = new THREE.Group();
-  const add = (g, x, y, z, rz = 0) => { const o = new THREE.Mesh(g, figMat); o.position.set(x, y, z); o.rotation.z = rz; figure.add(o); return o; };
-  const coat = add(new THREE.LatheGeometry([
-    [0.0, 0.5], [0.26, 0.5], [0.235, 0.74], [0.2, 1.0], [0.2, 1.18], [0.235, 1.34], [0.255, 1.43], [0.2, 1.5], [0.08, 1.55], [0.0, 1.56],
-  ].map(([x, y]) => new THREE.Vector2(x, y)), 36), 0, 0, 0);
-  coat.scale.z = 0.55;
-  add(new THREE.CapsuleGeometry(0.066, 0.46, 4, 10), -0.085, 0.3, 0);
-  add(new THREE.CapsuleGeometry(0.066, 0.46, 4, 10), 0.085, 0.3, 0);
-  const armL = add(new THREE.CapsuleGeometry(0.052, 0.56, 4, 10), -0.265, 1.1, 0, -0.06);
-  const armR = add(new THREE.CapsuleGeometry(0.052, 0.56, 4, 10), 0.265, 1.1, 0, 0.06);
-  add(new THREE.CylinderGeometry(0.046, 0.052, 0.12, 12), 0, 1.6, 0);
-  const head = add(new THREE.SphereGeometry(0.105, 24, 18), 0, 1.72, 0);
-  head.scale.set(0.92, 1.1, 1);
+  figure.add(man);
   scene.add(figure);
+  let manW = 0;
+  const sImg = new Image();
+  sImg.crossOrigin = 'anonymous';
+  sImg.onload = () => {
+    const c = makeSilhouette(sImg, SIL);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    silMat.map = tex; silMat.needsUpdate = true;
+    manW = FH * c.width / c.height;
+    man.scale.set(manW, FH, 1);
+  };
+  sImg.src = SIL.src;
 
   scene.add(new THREE.HemisphereLight(0x8a8fff, 0x1a0c10, 0.25));
   const under = new THREE.PointLight(0x4a68ff, 2.2, 4, 1.8);
@@ -310,7 +360,7 @@ function start() {
   /* ---------- camera path, per screen shape ---------- */
   let K = [];
   const presPos = new THREE.Vector3(), presQ = new THREE.Quaternion();
-  let presScale = 0.74, portrait = false, figTurn = 0.42;
+  let presScale = 0.74, portrait = false;
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
@@ -323,8 +373,8 @@ function start() {
     const top = { pos: V(0, portrait ? 40 : 35, 1.2), look: V(0, 0, -0.4) };
     const mid = { pos: V(0, 11, 4.2), look: V(0, 1.5, -4.5) };
     K = [[0, top], [0.12, mid], [0.24, end], [0.86, end], [0.93, mid], [1, top]];
-    if (portrait) { presPos.set(0, 3.95, 2.4); presScale = 0.6; figTurn = 0; }
-    else { presPos.set(-1.05, 2.85, 2.45); presScale = 0.74; figTurn = 0.42; }
+    if (portrait) { presPos.set(0, 3.95, 2.4); presScale = 0.6; }
+    else { presPos.set(-1.05, 2.85, 2.45); presScale = 0.74; }
     dummy.position.copy(presPos); dummy.lookAt(end.pos); presQ.copy(dummy.quaternion);
   }
   new ResizeObserver(resize).observe(stage);
@@ -402,14 +452,12 @@ function start() {
 
     tunnel.rotation.y = (reduce ? 0 : t * 0.035) + progress * 1.4;
 
-    // the man turns toward the screen he took off the wall
-    const lit = screens.reduce((a, s) => (s.k >= 0 && s.f > a.f ? s : a), { f: 0, k: -1 });
-    const turn = lit.k >= 0 ? figTurn * easeIO(clamp01(lit.f)) : 0;
-    figure.rotation.y += (turn - figure.rotation.y) * k;
-    head.rotation.y = turn * 0.6;
+    // the silhouette always faces the camera, like a real shadow of a person
+    figure.rotation.y = Math.atan2(camera.position.x, camera.position.z);
+    if (manW) silMat.opacity = Math.min(1, silMat.opacity + dt * 1.5);
     if (!reduce) {
       const br = Math.sin(t * 1.6) * 0.008;
-      coat.scale.x = 1 + br; armL.rotation.z = -0.07 - br * 2; armR.rotation.z = 0.07 + br * 2;
+      if (manW) man.scale.x = manW * (1 + br * 0.6);
       const p = dgeo.attributes.position;
       for (let i = 0; i < DUST; i++) { let y = p.getY(i) + dt * 0.12; if (y > 9) y = 0; p.setY(i, y); }
       p.needsUpdate = true;

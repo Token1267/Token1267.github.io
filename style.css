@@ -133,7 +133,7 @@ img { max-width: 100%; }
   pointer-events: none;
 }
 
-/* No WebGL or no JS: the wall becomes a plain list of the six sites */
+/* No WebGL or no JS: the wall becomes a plain list of the sites */
 .no-js .beat, .no-js .proj, .no-webgl .beat, .no-webgl .proj { opacity: 1; visibility: visible; transform: none; translate: none; position: static; text-align: left; max-width: none; pointer-events: auto; }
 .no-js .story, .no-webgl .story { height: auto; }
 .no-js .stage, .no-webgl .stage { position: relative; height: auto; overflow: visible; padding: 110px var(--pad) 40px; }
