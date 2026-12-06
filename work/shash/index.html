@@ -117,10 +117,12 @@ a { color: inherit; }
 .card__initial { font: 800 clamp(120px, 15vw, 220px)/.8 Unbounded, sans-serif; letter-spacing: -.06em; position: relative; }
 .card h3 { margin: 0 0 6px; font: 800 30px/1 Unbounded, sans-serif; letter-spacing: -.03em; }
 .card p { margin: 0; opacity: .9; }
-.card > span:last-child { position: relative; }
+.card > span:last-child { position: relative; z-index: 2; }
 .card__glow { position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.35), transparent); left: var(--mx, 50%); top: var(--my, 50%); translate: -50% -50%; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .card:hover .card__glow { opacity: 1; }
-@media (max-width: 900px) { .team__grid { grid-template-columns: 1fr; } .card { min-height: 260px; } }
+.card__photo { position: absolute; top: 0; right: 0; bottom: 0; width: 66%; height: 100%; object-fit: cover; object-position: 50% 18%; pointer-events: none; z-index: 1; -webkit-mask-image: linear-gradient(to right, transparent, #000 42%), linear-gradient(to bottom, #000 52%, transparent 94%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 42%), linear-gradient(to bottom, #000 52%, transparent 94%); mask-composite: intersect; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) and (pointer: fine) { .card:hover .card__photo { scale: 1.04; } }
+@media (max-width: 900px) { .team__grid { grid-template-columns: 1fr; } .card { min-height: 300px; } .card__photo { width: 62%; } }
 
 .book { background: var(--ink); color: #f2ede6; padding: 120px var(--pad) 48px; border-radius: 40px 40px 0 0; overflow: hidden; }
 .book h2 { font-size: clamp(44px, 8vw, 128px); margin: 0 0 18px; }
@@ -259,9 +261,9 @@ a { color: inherit; }
   <section class="team" id="team" aria-labelledby="team-h">
     <h2 class="display" id="team-h" data-split>Мастера</h2>
     <div class="team__grid">
-      <a class="card" href="#book" data-pick-barber="Ерлан" style="background:#1f6f7e"><span class="card__glow"></span><span class="card__initial">Е</span><span><h3>Ерлан</h3><p>Фейды и короткие. 8 лет за креслом.</p></span></a>
-      <a class="card" href="#book" data-pick-barber="Данияр" style="background:#b0471f"><span class="card__glow"></span><span class="card__initial">Д</span><span><h3>Данияр</h3><p>Борода и опасная бритва.</p></span></a>
-      <a class="card" href="#book" data-pick-barber="Тимур" style="background:#1c2b4a"><span class="card__glow"></span><span class="card__initial">Т</span><span><h3>Тимур</h3><p>Длинные стрижки и дети.</p></span></a>
+      <a class="card" href="#book" data-pick-barber="Ерлан" style="background:#1f6f7e"><img class="card__photo" src="https://images.unsplash.com/photo-1631674250158-7ccb1f5e7a8f?w=760&h=900&fit=crop&crop=faces&q=72&auto=format" alt="Ерлан, мастер фейдов" width="760" height="900" decoding="async"><span class="card__glow"></span><span class="card__initial">Е</span><span><h3>Ерлан</h3><p>Фейды и короткие. 8 лет за креслом.</p></span></a>
+      <a class="card" href="#book" data-pick-barber="Данияр" style="background:#b0471f"><img class="card__photo" src="https://images.unsplash.com/photo-1624395213043-fa2e123b2656?w=760&h=900&fit=crop&crop=faces&q=72&auto=format" alt="Данияр, мастер по бороде" width="760" height="900" decoding="async"><span class="card__glow"></span><span class="card__initial">Д</span><span><h3>Данияр</h3><p>Борода и опасная бритва.</p></span></a>
+      <a class="card" href="#book" data-pick-barber="Тимур" style="background:#1c2b4a"><img class="card__photo" src="https://images.unsplash.com/photo-1777915889087-54685f36f850?w=760&h=900&fit=crop&crop=faces&q=72&auto=format" alt="Тимур, мастер длинных стрижек" width="760" height="900" decoding="async"><span class="card__glow"></span><span class="card__initial">Т</span><span><h3>Тимур</h3><p>Длинные стрижки и дети.</p></span></a>
     </div>
   </section>
 </main>
