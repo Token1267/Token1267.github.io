@@ -1,234 +1,132 @@
 <!doctype html>
-<html lang="ru" class="no-js">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Толыбай Уахит — сайты и 3D для бизнеса</title>
-<meta name="description" content="Веб-дизайнер и разработчик в Стамбуле. Сайты, 3D и боты для автоматизации бизнеса: барбершопы, клиники, гостиницы, мебель, ремонт, салоны. Каждый экран на этой странице — мой сайт.">
-<meta name="theme-color" content="#160c0e">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Уахит Толыбай. Сайты и системы заявок для дверей, ворот, окон и кухонь</title>
+<meta name="description" content="Каждое утро владелец видит, какие заявки забыли и сколько на них денег. Сайты и системы заявок для фирм в Казахстане.">
+<meta name="theme-color" content="#B9CBD5">
+<link rel="preload" href="fonts/g-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://token1267.github.io/">
-<link rel="alternate" hreflang="ru" href="https://token1267.github.io/">
-<link rel="alternate" hreflang="en" href="https://token1267.github.io/en/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Толыбай Уахит — сайты и 3D для бизнеса">
-<meta property="og:description" content="На каждом экране стены — мой сайт. Листайте вниз, внутрь.">
-<meta property="og:image" content="https://token1267.github.io/assets/og-ru.jpg">
 <meta property="og:url" content="https://token1267.github.io/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..600&family=Onest:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-} }
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Толыбай Уахит",
-  "alternateName": "Tolybay Uakhit",
-  "jobTitle": "Веб-дизайнер и разработчик",
-  "url": "https://token1267.github.io/",
-  "address": {"@type": "PostalAddress", "addressLocality": "Стамбул", "addressCountry": "TR"},
-  "knowsLanguage": ["ru", "kk", "tr", "en"],
-  "knowsAbout": ["Веб-дизайн", "Разработка сайтов", "Лендинги", "three.js", "WebGL", "Blender"],
-  "sameAs": [
-    "https://www.instagram.com/tolybay.web/",
-    "https://www.facebook.com/profile.php?id=61596918818864",
-    "https://www.linkedin.com/in/tolybay-uakhit-bab143199",
-    "https://www.behance.net/kingboy46"
-  ]
-}
-</script>
-<script>document.documentElement.classList.replace('no-js', 'js')</script>
+<meta property="og:title" content="Сколько заявок лежит у вас без ответа">
+<meta property="og:description" content="Сайты и системы заявок для тех, кто ставит двери, ворота, окна и кухни.">
+<meta property="og:image" content="https://token1267.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="main.css">
 </head>
 <body>
-<a class="skip" href="#rates">Пропустить стену</a>
-
-<header class="top">
-  <a class="brand" href="#top">Толыбай Уахит</a>
-  <nav aria-label="Главное меню">
-    <a href="#work" class="nav-hide">Работы</a>
-    <a href="#rates" class="nav-hide">Цены</a>
-    <a href="#about" class="nav-hide">Обо мне</a>
-    <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
-    <a class="pill" href="#contact">Заказать сайт</a>
-  </nav>
-</header>
-
-<section class="story" id="top" aria-label="Шесть сайтов на стене из экранов">
-  <div class="stage" id="stage">
-    <img class="poster" src="/assets/poster.jpg?v=6" alt="" width="1280" height="800">
-    <canvas id="wall" role="img" aria-label="Круглый туннель, стены которого сложены из экранов. На каждом экране крутится запись сайта, который я сделал. Внизу на светящемся синем полу стоит человек."></canvas>
-
-    <div class="hud">
-      <div class="beat intro" data-from="-1" data-to="0.05">
-        <h1>На каждом экране —<br>мой сайт.</h1>
-        <p class="sub">Сайты и 3D для малого бизнеса.</p>
-      </div>
-
-
-      <div class="beat take" data-from="0.22" data-to="0.29">
-        <h2>Снимем один<br>со стены.</h2>
-      </div>
-
-      <div class="projects" id="work">
-        <article class="proj" data-k="0" style="--acc:#3fb7cc">
-          <img class="proj-thumb" src="/assets/thumbs/shash.jpg" alt="" loading="lazy" width="960" height="600">
-          <p class="count"><b>01</b> / 06</p>
-          <h2>Шаш</h2>
-          <p class="what">Барбершоп в Актау</p>
-          <p class="quote">«Запись в три касания. Никому не надо брать трубку.»</p>
-          <p class="links"><a href="/work/shash/">Открыть сайт</a></p>
-        </article>
-        <article class="proj" data-k="1" style="--acc:#ff5d73">
-          <img class="proj-thumb" src="/assets/thumbs/zavodnoy.jpg" alt="" loading="lazy" width="960" height="600">
-          <p class="count"><b>02</b> / 06</p>
-          <h2>Заводной</h2>
-          <p class="what">Часовая мастерская в Алматы</p>
-          <p class="quote">«Листаете, и часы разбираются до последнего винта.»</p>
-          <p class="links"><a href="/work/zavodnoy/">Открыть сайт</a></p>
-        </article>
-        <article class="proj" data-k="2" style="--acc:#ff8a3d">
-          <img class="proj-thumb" src="/assets/thumbs/oblepi.jpg" alt="" loading="lazy" width="960" height="600">
-          <p class="count"><b>03</b> / 06</p>
-          <h2>Облепи</h2>
-          <p class="what">Крем с облепихой</p>
-          <p class="quote">«Банка открывается при прокрутке. На полке столько банок, сколько вы заказали.»</p>
-          <p class="links"><a href="/work/oblepi/">Открыть сайт</a></p>
-        </article>
-        <article class="proj" data-k="3" style="--acc:#7d95ff">
-          <img class="proj-thumb" src="/assets/thumbs/otves.jpg" alt="" loading="lazy" width="960" height="600">
-          <p class="count"><b>04</b> / 06</p>
-          <h2>Отвес</h2>
-          <p class="what">Стройка частных домов</p>
-          <p class="quote">«Дом растёт при прокрутке, от фундамента до вечернего света в окнах.»</p>
-          <p class="links"><a href="/work/otves/">Открыть сайт</a></p>
-        </article>
-        <article class="proj" data-k="4" style="--acc:#ffc83d">
-          <img class="proj-thumb" src="/assets/thumbs/sto40.jpg" alt="" loading="lazy" width="960" height="600">
-          <p class="count"><b>05</b> / 06</p>
-          <h2>Сто сорок</h2>
-          <p class="what">Подготовка к ЕНТ онлайн</p>
-          <p class="quote">«Выбираете профильную пару и сразу видите, куда с ней поступают на грант.»</p>
-          <p class="links"><a href="/work/sto40/">Открыть сайт</a></p>
-        </article>
-        <article class="proj" data-k="5" style="--acc:#4fe3b5">
-          <img class="proj-thumb" src="/assets/thumbs/adal.jpg" alt="" loading="lazy" width="960" height="600">
-          <p class="count"><b>06</b> / 06</p>
-          <h2>Adal Medicine</h2>
-          <p class="what">Лечение в клиниках Стамбула</p>
-          <p class="quote">«Эмблема делает три оборота и перекрашивается под каждое направление лечения.»</p>
-          <p class="links"><a href="https://token1267.github.io/adal-medicine-site/">Открыть сайт</a></p>
-        </article>
-      </div>
-
-      <nav class="index" aria-label="Работы на стене">
-        <button data-k="0">Шаш</button>
-        <button data-k="1">Заводной</button>
-        <button data-k="2">Облепи</button>
-        <button data-k="3">Отвес</button>
-        <button data-k="4">Сто сорок</button>
-        <button data-k="5">Adal Medicine</button>
-      </nav>
-
-      <div class="beat finale" data-from="0.9" data-to="2">
-        <h2>Ваш сайт —<br>следующий на стене.</h2>
-        <p>Расскажите, чем занимаетесь. За день пришлю бесплатный набросок главной страницы на ваших ценах и фото.</p>
-        <p class="cta"><a class="btn" href="#contact">Хочу набросок</a><a class="btn btn-line" href="#rates">Цены</a></p>
-      </div>
-
-      <p class="cue" id="cue">Листайте</p>
-    </div>
-  </div>
-</section>
-
-<main class="after">
-  <section class="rates wrap" id="rates" aria-labelledby="rates-title">
-    <div class="head">
-      <h2 id="rates-title">Цены</h2>
-      <p>Одна цена, о которой договариваемся до начала. Код ваш, на ваш домен помогу поставить.</p>
-    </div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Сайт</h3>
-        <p class="price">$500</p>
-        <p class="time">5–7 дней</p>
-        <p>Понятный быстрый сайт для любого бизнеса: до 5 разделов, онлайн-запись или кнопка WhatsApp, базовое SEO. 2 круга правок.</p>
-      </div>
-      <div class="plan plan-hot">
-        <h3>3D-лендинг</h3>
-        <p class="price">$790</p>
-        <p class="time">7 дней</p>
-        <p>Одна страница с 3D-сценой вашего товара или места, движение камеры при прокрутке, форма заявки. 3 круга правок.</p>
-      </div>
-      <div class="plan">
-        <h3>3D-блок для вашего сайта</h3>
-        <p class="price">$500</p>
-        <p class="time">4 дня</p>
-        <p>Одна живая 3D-сцена для сайта, который у вас уже есть: Tilda, WordPress, Webflow. 2 круга правок.</p>
-      </div>
-      <div class="plan">
-        <h3>Сайт целиком в 3D</h3>
-        <p class="price"><small>от</small> $1 290</p>
-        <p class="time">около 2 недель</p>
-        <p>До 5 страниц, сцена из Blender, история при прокрутке, до 3 языков и базовое SEO. 5 кругов правок.</p>
+<main id="top">
+  <section class="kadr hero">
+    <picture><source media="(max-width:760px)" srcset="img/yashik-m.webp"><img src="img/yashik.webp" fetchpriority="high" alt="Открытый ящик кухни, в нём четыре забытые заявки: Марат, Асель, Олег и Гульнара"></picture>
+    <header>
+      <a class="n" href="#top">Уахит Толыбай</a><a class="m" href="#kak">Как работает</a><a class="m" href="#cena">Цена</a><a class="m" href="#raboty">Работы</a><a href="https://wa.me/77064224589" target="_blank" rel="noopener">WhatsApp</a>
+    </header>
+    <div class="t">
+      <h1>В&nbsp;этом ящике лежит <b>2&nbsp;072&nbsp;260&nbsp;₸</b></h1>
+      <div class="r">
+        <p class="lead">Четыре заявки, на&nbsp;которые забыли ответить. Сделаю так, чтобы вы видели каждую.</p>
+        <div class="go"><a class="b" href="https://wa.me/77064224589?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%2C%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D1%83%20%D0%BD%D0%B0%D1%81%20%D1%82%D0%B5%D1%80%D1%8F%D0%B5%D1%82%D1%81%D1%8F" target="_blank" rel="noopener">Посчитать мои потери</a><a class="l" href="demo/index.html#zayavki">Попробовать программу</a></div>
       </div>
     </div>
-    <p class="also">В Казахстане сайт стоит 230 000 ₸. Ещё делаю ботов для автоматизации бизнеса: принимают заявки и записи круглые сутки, отвечают на частые вопросы, напоминают клиентам о визите и складывают всё в WhatsApp, Telegram или таблицу.</p>
+    <p class="nt">Фирма и&nbsp;клиенты придуманы для&nbsp;примера</p>
   </section>
 
-  <section class="process wrap" aria-labelledby="process-title">
-    <div class="head">
-      <h2 id="process-title">Как работаем</h2>
-      <p>Первый шаг бесплатный: вы видите свою главную страницу до того, как решите.</p>
+  <section class="kak dark" id="kak">
+    <div class="top">
+      <h2>Заявка теряется в&nbsp;трёх местах</h2>
+      <p class="lead">Делаю сайты и&nbsp;системы заявок для&nbsp;тех, кто ставит двери, ворота, окна и&nbsp;кухни.</p>
     </div>
-    <ol class="steps">
-      <li><h3>Присылаете ссылку</h3><p>Instagram, страницу в 2ГИС или пару строк о бизнесе.</p></li>
-      <li><h3>Созвон на 15 минут</h3><p>О чём клиенты спрашивают чаще всего и где теряются.</p></li>
-      <li><h3>Бесплатный набросок</h3><p>За день: главная страница на ваших ценах.</p></li>
-      <li><h3>Делаю, вы смотрите</h3><p>Закрытая ссылка, где сайт растёт каждый день.</p></li>
-      <li><h3>Запуск</h3><p>На вашем домене, быстро на телефоне, код ваш.</p></li>
-    </ol>
+    <article class="sc light" style="--c:#E9E0D2">
+      <div><p class="tag">Гульнара ждёт 3&nbsp;часа</p><h3>Написала, а&nbsp;менеджер занят</h3><p>Заявка сразу встаёт в&nbsp;общий список: кто написал, адрес, что&nbsp;нужно. Рядом видно, сколько человек уже ждёт.</p></div>
+      <picture><source media="(max-width:760px)" srcset="img/stol-1-m.webp" width="1272" height="1350"><img src="img/stol-1.webp" width="2400" height="1350" loading="lazy" alt="Телефон со списком заявок лежит на бумажных карточках клиентов"></picture>
+    </article>
+    <article class="sc mid" style="--c:#5B1420">
+      <div><p class="tag">Марат ждёт цену 26&nbsp;часов</p><h3>Замерили, а&nbsp;считают до&nbsp;завтра</h3><p>Замерщик наговаривает размеры в&nbsp;телефон прямо у&nbsp;клиента. Программа собирает КП по&nbsp;вашему прайсу, вы проверяете и&nbsp;отправляете в&nbsp;тот же день.</p></div>
+      <picture><source media="(max-width:760px)" srcset="img/stol-2-m.webp" width="1272" height="1350"><img src="img/stol-2.webp" width="2400" height="1350" loading="lazy" alt="Телефон с наговорённым замером, рядом рулетка и оконная ручка"></picture>
+    </article>
+    <article class="sc light" style="--c:#C6D6DE">
+      <div><p class="tag">Олег молчит 4&nbsp;дня</p><h3>Цену отправили и&nbsp;забыли</h3><p>В&nbsp;девять утра вы видите, кто ждёт, кто молчит и&nbsp;сколько на&nbsp;этом денег. Сообщение тем, кто молчит, уже написано, остаётся отправить.</p></div>
+      <picture><source media="(max-width:760px)" srcset="img/stol-3-m.webp" width="1272" height="1350"><img src="img/stol-3.webp" width="2400" height="1350" loading="lazy" alt="Телефон с утренней сводкой, рядом чашка кофе"></picture>
+    </article>
+    <div class="try"><p>Общую базу, вход для&nbsp;сотрудников и&nbsp;сообщения в&nbsp;Telegram подключаю уже под&nbsp;вашу фирму.</p><a class="l" href="demo/index.html">Попробовать программу самому</a></div>
   </section>
 
-  <section class="about wrap" id="about" aria-labelledby="about-title">
-    <div class="about-main">
-      <h2 id="about-title">Обо мне</h2>
-      <p class="about-lead">Я Толыбай Уахит, веб-дизайнер и разработчик, живу в Стамбуле. Делаю сайты для малого бизнеса своими руками: чистый код, который быстро открывается даже на недорогом телефоне, и three.js там, где 3D помогает продавать.</p>
-      <p class="langs">Русский · Қазақша · Türkçe · English</p>
-    </div>
-    <div class="faq">
-      <details><summary>Мне точно нужно 3D?</summary><p>Не всегда. Большинству бизнесов сначала нужен понятный быстрый сайт. 3D стоит делать, когда ваш товар, место или процесс выглядят лучше, если их можно покрутить.</p></details>
-      <details><summary>На телефоне будет работать?</summary><p>Да. Каждый сайт делаю сначала под телефон, а у 3D есть облегчённая версия для слабых телефонов.</p></details>
-      <details><summary>А если набросок не понравится?</summary><p>Тогда не платите. Набросок бесплатный, решаете после того, как увидите.</p></details>
-      <details><summary>Тексты вы пишете?</summary><p>Пишу из ваших фактов: цены, услуги, фото и вопросы, которые клиенты задают каждый день.</p></details>
+  <section class="calc dark" id="poteri">
+    <form id="f" autocomplete="off">
+      <h2>Сколько лежит у&nbsp;вас</h2>
+      <label><span>Скольким за&nbsp;месяц не&nbsp;ответили в&nbsp;тот же день</span><i><input id="q1" inputmode="numeric" maxlength="3" value="10"></i></label>
+      <label><span>Сколько из&nbsp;десяти обычно заказывают</span><i><input id="q2" inputmode="numeric" maxlength="2" value="2"></i></label>
+      <label><span>Средний заказ</span><i><input id="q3" inputmode="numeric" maxlength="11" value="500 000">₸</i></label>
+      <label><span>Сколько с&nbsp;заказа остаётся вам</span><i><input id="q4" inputmode="numeric" maxlength="3" value="25">%</i></label>
+      <p class="hint">Цифры для&nbsp;примера, впишите свои. Не&nbsp;знаете первую? Её&nbsp;я&nbsp;и&nbsp;нахожу в&nbsp;разборе заявок.</p>
+    </form>
+    <div class="out">
+      <output for="q1 q2 q3 q4"><span id="o1">Каждый месяц к&nbsp;другим уходит</span><b id="o2">1&nbsp;000&nbsp;000&nbsp;₸</b><span id="o3">Это 2 заказа. Из&nbsp;этих денег вам осталось бы 250&nbsp;000&nbsp;₸.</span></output>
+      <a class="b" id="osend" href="https://wa.me/77064224589" target="_blank" rel="noopener">Отправить эти цифры Уахиту</a>
+      <p class="hint">Считаю так: те, кому не&nbsp;ответили, заказывали бы так же часто, как остальные.</p>
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Поставим ваш<br>на стену.</h2>
-    <p>Пришлите ссылку на Instagram или пару строк о том, чем занимаетесь. Отвечу идеями, бесплатным наброском и точной ценой.</p>
-    <p class="cta">
-      <a class="btn" href="https://www.instagram.com/tolybay.web/">Написать в Instagram</a>
-      <a class="btn btn-line" href="https://www.threads.com/@shintaropan">Threads</a>
-      <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=61596918818864">Facebook</a>
-      <a class="btn btn-line" href="https://www.linkedin.com/in/tolybay-uakhit-bab143199">LinkedIn</a>
-    </p>
+  <section class="cena" id="cena">
+    <div>
+      <h2>Цена и&nbsp;сколько заказов её&nbsp;окупят</h2>
+      <p>Заказы посчитаны по&nbsp;цифрам из&nbsp;расчёта выше. Платите частями: 30% до&nbsp;начала, 40% после проверки на&nbsp;ваших старых заявках, 30% при запуске. Договор и&nbsp;счёт от&nbsp;ИП в&nbsp;Казахстане.</p>
+    </div>
+    <ul>
+      <li><b>Разбор заявок</b><strong>50&nbsp;000&nbsp;₸</strong><span>Видите, скольким за&nbsp;месяц не&nbsp;ответили и&nbsp;сколько на&nbsp;этом денег. Эта сумма войдёт в&nbsp;проект.</span><em data-p="50000"></em></li>
+      <li><b>Сайт под&nbsp;заявки</b><strong>550&nbsp;000&nbsp;₸</strong><span>Человек пришёл с&nbsp;рекламы, оставил заявку, и&nbsp;менеджер видит её&nbsp;сразу.</span><em data-p="550000"></em></li>
+      <li><b>Система заявок</b><strong>900&nbsp;000&nbsp;₸</strong><span>КП уходит в&nbsp;день замера, а&nbsp;утром видно, кто ждёт и&nbsp;кто замолчал.</span><em data-p="900000"></em></li>
+      <li><b>Система и&nbsp;реклама</b><strong>1&nbsp;100&nbsp;000&nbsp;₸</strong><span>То&nbsp;же самое, и&nbsp;я&nbsp;запускаю рекламу в&nbsp;Instagram. Бюджет на&nbsp;показы отдельно.</span><em data-p="1100000"></em></li>
+      <li><b>Поддержка</b><strong>50&nbsp;000&nbsp;₸ <small>в&nbsp;месяц</small></strong><span>Слежу, чтобы заявки доходили, и&nbsp;чиню, если сломалось.</span><em data-p="50000" data-m=1></em></li>
+    </ul>
+  </section>
+
+  <section class="raboty" id="raboty">
+    <div class="top"><h2>Сайты, которые можно открыть</h2><p>Все шесть сделаны как концепты, чтобы показать уровень. Фирмы, цены и&nbsp;отзывы на&nbsp;них придуманы.</p></div>
+    <div class="setka">
+      <a href="https://token1267.github.io/work/otves/" target="_blank" rel="noopener"><div class="im"><img src="img/r-otves.webp" srcset="img/r-otves-s.webp 720w, img/r-otves.webp 1920w" sizes="(max-width:760px) 100vw, 92vw" width="1920" height="1200" loading="lazy" alt="Сайт Отвес: дом с вечерним светом в окнах"></div><b>Отвес</b><p>Стройка частных домов. Дом собирается на&nbsp;экране от&nbsp;чертежа до&nbsp;вечернего света в&nbsp;окнах, ниже график работ и&nbsp;оплата по&nbsp;этапам.</p><span class="l">Открыть сайт</span></a>
+      <a href="https://token1267.github.io/work/shash/" target="_blank" rel="noopener"><div class="im"><img src="img/r-shash.webp" srcset="img/r-shash-s.webp 720w, img/r-shash.webp 1200w" sizes="(max-width:760px) 100vw, 45vw" width="1920" height="1200" loading="lazy" alt="Сайт барбершопа Шаш: слово Борода и фото мастера за работой"></div><b>Шаш</b><p>Барбершоп. Выбираешь мастера и&nbsp;время, запись за&nbsp;три нажатия.</p><span class="l">Открыть сайт</span></a>
+      <a href="https://token1267.github.io/work/oblepi/" target="_blank" rel="noopener"><div class="im"><img src="img/r-oblepi.webp" srcset="img/r-oblepi-s.webp 720w, img/r-oblepi.webp 1200w" sizes="(max-width:760px) 100vw, 45vw" width="1920" height="1200" loading="lazy" alt="Сайт крема Облепи: открытая оранжевая банка"></div><b>Облепи</b><p>Крем с&nbsp;облепихой. Банка открывается при прокрутке, видно, что&nbsp;внутри и&nbsp;как наносить.</p><span class="l">Открыть сайт</span></a>
+      <a href="https://token1267.github.io/work/zavodnoy/" target="_blank" rel="noopener"><div class="im"><img src="img/r-zavodnoy.webp" srcset="img/r-zavodnoy-s.webp 720w, img/r-zavodnoy.webp 1200w" sizes="(max-width:760px) 100vw, 30vw" width="1920" height="1200" loading="lazy" alt="Сайт мастерской Заводной: часы, разобранные по слоям"></div><b>Заводной</b><p>Часовая мастерская. Часы разбираются до&nbsp;последнего винта, рядом цены и&nbsp;сроки ремонта.</p><span class="l">Открыть сайт</span></a>
+      <a href="https://token1267.github.io/work/sto40/" target="_blank" rel="noopener"><div class="im"><img src="img/r-sto40.webp" srcset="img/r-sto40-s.webp 720w, img/r-sto40.webp 1200w" sizes="(max-width:760px) 100vw, 30vw" width="1920" height="1200" loading="lazy" alt="Сайт Сто сорок: выбор пары предметов ЕНТ"></div><b>Сто сорок</b><p>Подготовка к&nbsp;ЕНТ. Выбираешь пару предметов и&nbsp;сразу видишь, куда с&nbsp;ней поступают.</p><span class="l">Открыть сайт</span></a>
+      <a href="https://token1267.github.io/adal-medicine-site/" target="_blank" rel="noopener"><div class="im"><img src="img/r-adal.webp" srcset="img/r-adal-s.webp 720w, img/r-adal.webp 1200w" sizes="(max-width:760px) 100vw, 30vw" width="1920" height="1200" loading="lazy" alt="Сайт Adal Medicine: Стамбул, врач и клиника"></div><b>Adal Medicine</b><p>Лечение в&nbsp;Стамбуле. Направления на&nbsp;казахском, русском и&nbsp;английском.</p><span class="l">Открыть сайт</span></a>
+    </div>
+  </section>
+
+  <section class="vopr">
+    <h2>Что&nbsp;обычно хочется уточнить</h2>
+    <dl>
+      <div><dt>У&nbsp;нас уже есть amoCRM или Битрикс</dt><dd>Их&nbsp;не&nbsp;трогаю. Заявки и&nbsp;КП встанут рядом и&nbsp;будут падать туда же.</dd></div>
+      <div><dt>Окна считаем в&nbsp;своей программе</dt><dd>И&nbsp;считайте дальше. Я&nbsp;про то, что&nbsp;до&nbsp;и&nbsp;после расчёта: кто написал и&nbsp;не&nbsp;дождался, кто получил цену и&nbsp;пропал.</dd></div>
+      <div><dt>А&nbsp;если программа ошибётся в&nbsp;цене?</dt><dd>Суммы она берёт из&nbsp;вашего прайса. Непонятные места в&nbsp;голосовом выделяет, и&nbsp;менеджер видит всё КП до&nbsp;отправки.</dd></div>
+      <div><dt>У&nbsp;кого-то это уже работает?</dt><dd>В&nbsp;вашей нише вы будете первыми. Поэтому сначала проверяем на&nbsp;двадцати ваших старых заявках, и&nbsp;основную часть вы платите уже после этого.</dd></div>
+    </dl>
+  </section>
+
+  <section class="kadr fin" id="kontakt">
+    <picture><source media="(max-width:760px)" srcset="img/ugol-m.webp" width="1080" height="2100"><img src="img/ugol.webp" width="2400" height="1350" loading="lazy" alt="Ящики закрыты, из одного торчит уголок заявки на 1 040 710 тенге"></picture>
+    <div class="t">
+      <h2>Давайте откроем ваш ящик</h2>
+      <div class="r">
+        <p class="lead">Созвон минут на&nbsp;20, бесплатно. Вы говорите, сколько приходит заявок и&nbsp;сколько стоит заказ, я&nbsp;показываю, где они теряются.</p>
+        <div class="go"><a class="b" href="https://wa.me/77064224589?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BE%20%D1%81%D0%BE%D0%B7%D0%B2%D0%BE%D0%BD%D0%B5%2C%20%D0%BF%D0%BE%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%2C%20%D0%B3%D0%B4%D0%B5%20%D1%82%D0%B5%D1%80%D1%8F%D1%8E%D1%82%D1%81%D1%8F%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B8" target="_blank" rel="noopener">Договориться в&nbsp;WhatsApp</a><a class="l" href="https://t.me/tolybay_web" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="me dark">
+    <div><b>Уахит Толыбай</b>
+      <p>Сам собираю сайт, сам настраиваю рекламу и&nbsp;сам отвечаю в&nbsp;WhatsApp. ИП в&nbsp;Казахстане, живу в&nbsp;Стамбуле, работаю онлайн.</p>
+      <p>Русский, қазақша, Türkçe, English.</p></div>
+    <div class="links"><a class="l" href="tel:+77064224589">+7&nbsp;706&nbsp;422&nbsp;45&nbsp;89</a><a class="l" href="https://www.instagram.com/tolybay.web/" target="_blank" rel="noopener">Instagram</a><a class="l" href="https://www.threads.com/@shintaropan" target="_blank" rel="noopener">Threads</a></div>
   </section>
 </main>
-
-<footer class="foot wrap">
-  <p>© 2026 Толыбай Уахит, Стамбул</p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-<script type="module" src="/app.js?v=6"></script>
+<div class="dock" id="dock" hidden><a class="d1" href="https://wa.me/77064224589" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/tolybay_web" target="_blank" rel="noopener">Telegram</a><a href="tel:+77064224589">Позвонить</a></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Уахит Толыбай","url":"https://token1267.github.io/","telephone":"+77064224589","areaServed":"KZ","description":"Сайты и системы заявок для фирм, которые ставят двери, ворота, окна и кухни","sameAs":["https://www.instagram.com/tolybay.web/","https://www.threads.com/@shintaropan","https://t.me/tolybay_web"]}</script>
+<script src="main.js"></script>
 </body>
 </html>

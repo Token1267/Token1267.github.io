@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Замер голосом, КП сразу. Демо для окон и кухонь</title>
+<meta name="description" content="Наговорите замер, программа посчитает по вашему прайсу и соберёт КП с чертежом.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DDEBF4">
+<meta property="og:title" content="Замер голосом, КП сразу">
+<meta property="og:description" content="Впишите свои цены, наговорите замер и посмотрите готовое КП.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://token1267.github.io/demo/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 44'%3E%3Crect x='2' y='2' width='58' height='40' rx='3' fill='%23FFC22E' stroke='%230B3440' stroke-width='4'/%3E%3Cpath d='M40 2V42' stroke='%230B3440' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#zamer"><span id="logo"></span><b id="firm"></b><i>демо</i></a>
+  <nav class="tabs" aria-label="Разделы">
+    <a href="#zamer"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Замер</a>
+    <a href="#zayavki"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Заявки<em id="cnt"></em></a>
+    <a href="#utro"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 19a5 5 0 0 1 10 0M12 5v4M4.5 10.5l2 1.5M19.5 10.5l-2 1.5"/></svg>Утро</a>
+    <a href="#prais"><svg viewBox="0 0 24 24"><path d="M4 11V5a1 1 0 0 1 1-1h6l9 9-7 7z"/><path d="M8 8h.01"/></svg>Прайс</a>
+  </nav>
+  <a class="cta" id="cta" target="_blank" rel="noopener">Хочу <span>под свой прайс</span><span>такое</span></a>
+</header>
+
+<main>
+  <section id="v-zamer" class="zamer">
+    <div class="left">
+      <h1>Наговорите замер и получите КП</h1>
+      <div class="seg" role="group" aria-label="Что считаем">
+        <button type="button" data-vid="okna">Окна</button><button type="button" data-vid="kuhni">Кухни</button>
+      </div>
+      <div class="voice">
+        <button type="button" id="mic" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span class="sr">Записать голосом</span></button>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <span id="mictext" aria-live="polite">Нажмите и говорите</span>
+      </div>
+      <div class="bubble">
+        <p id="txt"></p>
+        <label class="sr" for="area">Текст замера</label>
+        <textarea id="area" rows="7" maxlength="1500" hidden></textarea>
+        <button type="button" class="link" id="edit">Править текст</button>
+      </div>
+      <div class="ex"><span>Примеры</span><div id="examples"></div></div>
+      <div class="ask" id="ask"></div>
+    </div>
+    <div class="right">
+      <article class="paper" id="kp"></article>
+      <div class="acts" id="acts">
+        <p class="at" id="at"><span>Всего</span> <b id="attotal"></b></p>
+        <a class="btn main" id="send" target="_blank" rel="noopener">Отправить клиенту</a>
+        <button type="button" class="btn" id="pdf" aria-label="Сохранить КП в PDF">PDF</button>
+        <button type="button" class="btn" id="save">В заявки</button>
+      </div>
+    </div>
+    <a class="bar" id="bar" href="#kp"><span>Всего</span><b id="bartotal"></b><u>Смотреть КП</u></a>
+  </section>
+
+  <section id="v-zayavki" hidden>
+    <div class="head"><h2>Заявки</h2><p id="zsum"></p></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="v-utro" hidden>
+    <div class="head"><h2>В 9:00 владельцу приходит сводка</h2><p>Собрана из вкладки «Заявки». Поменяйте там статус, и она изменится.</p></div>
+    <div class="tg" id="tg"></div>
+  </section>
+
+  <section id="v-prais" hidden>
+    <div class="head"><h2>Впишите свои цены</h2><p>КП и все заявки пересчитаются сразу.</p></div>
+    <div class="prais">
+      <form id="pform" autocomplete="off"></form>
+      <aside id="pside"></aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Демо: фирма, клиенты и цены придуманы. Цены и заявки хранятся только в вашем браузере, голос превращает в текст сервис вашего браузера.</p>
+  <p>Сделал <a href="../index.html">Уахит Толыбай</a>. <a href="https://wa.me/77064224589" target="_blank" rel="noopener">WhatsApp</a> <a href="https://t.me/tolybay_web" target="_blank" rel="noopener">Telegram</a></p>
+</footer>
+<div id="toast" role="status"></div>
+<script src="razbor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
