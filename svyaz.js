@@ -50,15 +50,12 @@ document.addEventListener('pointerleave', () => { hand.tf = 0; });
 
 /* ---------- Работы ---------- */
 const UGOL = [.21626, .18647, .70877, .18542, .73366, .63559, .22072, .6622], UGOLSH = [.21733, .23235, .70793, .23678, .7364, .68264, .21712, .70378];
-const W = 'https://token1267.github.io/';
 const RAB = [
   ['otves', 'Отвес', 'Стройка частных домов. Дом собирается на&nbsp;экране от&nbsp;участка до&nbsp;света в&nbsp;окнах, площадь сразу считается в&nbsp;деньгах.', 'Открыть сайт', 'work/otves/', '#2b2320'],
-  ['kp', 'Система заявок', 'Замерщик наговорил размеры, программа собрала КП по&nbsp;прайсу. Попробуйте сами.', 'Попробовать', 'demo/index.html', '#232a3d'],
   ['zavodnoy', 'Заводной', 'Часовая мастерская. Часы разлетаются на&nbsp;детали, а&nbsp;клиент сам ловит ход на&nbsp;приборе.', 'Открыть сайт', 'work/zavodnoy/', '#15172c'],
   ['oblepi', 'Облепи', 'Крем с&nbsp;облепихой. Банка открывается, пока листаешь, крем тает под пальцем.', 'Открыть сайт', 'work/oblepi/', '#4b4434'],
   ['shash', 'Шаш', 'Барбершоп. Рисованного парня стригут и&nbsp;бреют, потом выбираешь мастера и&nbsp;время.', 'Открыть сайт', 'work/shash/', '#11100f'],
   ['sto40', 'Сто сорок', 'Подготовка к&nbsp;ЕНТ. Надувные 140&nbsp;баллов, мини-пробник и&nbsp;подсказка, куда поступать.', 'Открыть сайт', 'work/sto40/', '#2a2032'],
-  ['adal', 'Adal Medicine', 'Лечение в&nbsp;Стамбуле. Направления на&nbsp;казахском, русском и&nbsp;английском.', 'Открыть сайт', W + 'adal-medicine-site/', '#0b2b22'],
 ];
 $('stopka').innerHTML = RAB.map(([n, t, p, l, u, bg]) => `<a class="case" style="--bg:${bg}" href="${u}" target="_blank" rel="noopener"><div class="vn"><div class="box"><div class="scene"><img alt="${t}: сайт на экране ноутбука" decoding="async" data-n="${n}"><div class="screen"><video muted loop playsinline preload="none"></video></div></div><canvas></canvas></div><div class="yarlyk"><b>${t}</b><p>${p}</p><u>${l}</u></div><div class="ten"></div></div></a>`).join('');
 // Экран ноутбука стоит в сцене под углом: видео натягивается по четырём углам
@@ -79,8 +76,9 @@ function sizeCase(o) {
   o.eye = [(c[0] + c[4]) / 2 / 1, 0]; o.eye = [((c[0] + c[2] + c[4] + c[6]) / 4 + o.fit[0] / Q) / o.bw, ((c[1] + c[3] + c[5] + c[7]) / 4 + o.fit[1] / Q) / o.bh]; o.dirty = 1;
 }
 const load = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const o = cases.find(c => c.el === e.target); load.unobserve(e.target);
-  o.img.onload = () => { if (K && !tiho) try { o.tex = K.tex(o.img, true); o.dirty = 1; } catch { o.cv.hidden = true; o.flat = 1; o.tex = 1; } }; o.img.src = `img/${o.n}${tel() && devicePixelRatio < 2.5 ? '-m' : ''}.webp`; if (!tiho) { o.v.src = `video/${o.n}${tel() ? '-m' : ''}.mp4`; } }), { rootMargin: '160% 0px' });
-cases.forEach(o => { sizeCase(o); load.observe(o.el); });
+  o.img.onload = () => { if (K && !tiho) try { o.tex = K.tex(o.img, true); o.dirty = 1; } catch { o.cv.hidden = true; o.flat = 1; o.tex = 1; } }; o.img.src = `img/${o.n}${tel() && devicePixelRatio < 2.5 ? '-m' : ''}.webp?v=2`; if (!tiho) { o.v.src = `video/${o.n}${tel() ? '-m' : ''}.mp4?v=2`; } }), { rootMargin: '160% 0px' });
+// Пока видео не пошло, на экране ноутбука стоит картинка с тем же кадром
+cases.forEach(o => { sizeCase(o); load.observe(o.el); o.v.addEventListener('playing', () => o.el.classList.add('idet')); });
 
 /* ---------- Что с чем связываю ---------- */
 const SHAGI = [

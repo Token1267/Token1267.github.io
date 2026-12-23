@@ -44,7 +44,7 @@ h2{font-weight:800;font-size:clamp(38px,6.6vw,108px);line-height:.98;letter-spac
 .screen{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;border-radius:14px 14px 3px 3px;opacity:0;transition:opacity .6s;background:#000}
 .screen video{width:100%;height:100%;display:block;object-fit:cover}
 .screen::after{content:"";position:absolute;left:44.8%;width:10.4%;top:-2px;height:28px;background:#050506;border-radius:0 0 10px 10px}
-.live .screen{opacity:1}
+.live.idet .screen{opacity:1}
 .box>canvas{position:absolute;inset:0;width:100%;height:100%}
 .yarlyk{position:absolute;left:var(--p);bottom:clamp(20px,5svh,48px);width:min(400px,80vw);padding:20px 22px 22px;background:var(--roz) repeating-linear-gradient(90deg,#14152e10 0 1px,#0000 1px 3px);color:var(--ink);box-shadow:0 1px 0 #0004,0 14px 34px #0006}
 .yarlyk b{display:block;font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-.03em;font-weight:800}
